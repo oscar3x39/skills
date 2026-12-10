@@ -5,7 +5,7 @@
 - Add `production-operations`: reads through paths that cannot write; every production write carries Where, What, Expect, Verify and Rollback and is run by a person; data fixes are counted, backed up, dry-run and batched.
 - `learning-loop` ships `scripts/backlog.py`: add, search, list stale, update, stats and validate an improvement backlog; a repeat in the same category is flagged, and `mechanized` needs the mechanism named.
 - `start` routes production commands and corrections, and logs corrections and missing routes to the backlog, so the collection learns what it lacks.
-- CI: lint and tests on every push and pull request, Python 3.9 and 3.13.
+- CI: lint and tests on every push and pull request, Python 3.10 and 3.13 (GitHub runners no longer offer 3.9).
 - Hooks and permission templates for Claude Code, opt-in and tested: `production-operations/scripts/guard_prod.py` (pre-tool: remote shells, `UPDATE`/`DELETE` without `WHERE`, `TRUNCATE`, `DROP`, `KEYS *`), `verification-gates/scripts/stop_gate.py` (no stop with untested changes), `learning-loop/scripts/correction_hook.py` (flag corrections, block until logged or dismissed), and `permission-control/references/claude-code.md` (deny/ask/allow template and a read-only MCP gateway). Each skill's `references/claude-code.md` shows the wiring. Nothing runs until you wire it.
 - `career-compass` and `agentic-rubric-audit` link their scripts, so the files open from GitHub.
 - README: new tagline (engineers who own production), and Who it is for / Who it is not for sections. Plugin and marketplace descriptions follow the tagline.
