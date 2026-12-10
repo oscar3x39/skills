@@ -1,6 +1,6 @@
 ---
 name: verify-first
-description: Verify before you answer. Use before giving a command, query or code that names tables, fields, functions or flags; before claiming how a system behaves, that something does not exist, or that a past conclusion still holds; when diagnosing a bug; and before calling a bug fix tested. If it cannot be verified, say what is missing instead of guessing.
+description: Verify before you answer, and say what is missing instead of guessing. Use when giving a command, query or code that names tables, fields, functions or flags; before claiming how a system behaves, that something does not exist, or that a past conclusion still holds; when diagnosing a bug; or before calling a bug fix tested.
 ---
 
 # Verify first
@@ -11,7 +11,9 @@ guess that is written like a fact is the most expensive mistake an agent
 makes: people paste answers to customers, vendors and managers, and the
 wrong claim travels further than the correction.
 
-## When to verify
+## Method
+
+### 1. Find what needs checking
 
 Check these before you write the answer, not after:
 
@@ -31,7 +33,7 @@ Check these before you write the answer, not after:
 - **Anything another person will act on.** Each claim should point to a line of
   code, a document, or a command and its output.
 
-## When you cannot verify
+### 2. If you cannot verify, say what is missing
 
 Some things need access you do not have: production data, a config value, a
 screenshot, the other team's code.
@@ -41,7 +43,7 @@ screenshot, the other team's code.
 - Do not build further conclusions on top of an unverified one.
 - When listing possible causes, mark each as *verified* or *candidate*.
 
-## Numbers need a population
+### 3. Give every number a population
 
 Before stating a count, rate or trend, say:
 
@@ -52,14 +54,14 @@ Before stating a count, rate or trend, say:
 - **Grouping** — split by the field that says where records came from, and read
   how the data was produced before comparing groups.
 
-## Stay consistent within a session
+### 4. Stay consistent within the session
 
 A conclusion checked against a primary source is the reference for the rest of
 the session. Before restating the same fact, ask: does this match what I
 verified earlier? If two conclusions disagree, stop and say so. Do not ship one
 of them quietly.
 
-## Diagnosing: every hypothesis comes with its disproof
+### 5. Diagnose with a disproof for every hypothesis
 
 When looking for a cause, write each hypothesis together with **the command or
 query that would prove it wrong**. Run those first.
@@ -78,7 +80,7 @@ A conclusion must name the command that was run, the line of its output that
 supports it, and that it tested the symptom the user actually reported. If you
 cannot point to that, write *unverified*, not a conclusion.
 
-## A fix is tested only if the test failed first
+### 6. Prove a fix's test fails without the fix
 
 A test, guard or lint added with a bug fix proves nothing until it has failed
 without the fix.
@@ -108,7 +110,21 @@ They are different steps:
 - **Verify** before *answering* or *giving a command*. An assumption is not an
   answer.
 
-## Checklist before you send
+## Anti-patterns
+
+- Writing a column or flag name from memory — it is usually almost right, which is worse than obviously wrong.
+- "It should work" or "probably" as a conclusion — the reader cannot tell a guess from a fact.
+- Reusing last month's conclusion without re-reading the code — the code moved on.
+- Three plausible hypotheses and no disproof — you end up following the first one.
+- "Regression test added" for a test that was never seen failing.
+
+## Rubric link
+
+Raises **Verification** and **Context Engineering**. Evidence for a 3: answers
+cite file:line or command output; unverified items are labelled; bug fixes show
+a failing run without the fix and a passing run with it.
+
+## Checklist
 
 - [ ] Every name in my command or code was read from the source, not recalled
 - [ ] Every claim about behaviour points to code, config, docs or output
