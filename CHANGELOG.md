@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 — 2026-12-10
+
+- Add the framework: `FRAMEWORK.md` (assess → remedy → enforce → retire; five enforcement layers; rubric-to-skill map).
+- Add framework skills: `permission-control`, `verification-gates`, `human-decision-points`, `context-architecture`, `learning-loop`.
+- Add workflow skills: `design-stress-review`, `code-review`, `debugging`, `change-risk`, `architecture-map`, `work-status`, `handover-runbook`, `tech-debt-scan`, `supply-chain-audit`, `vendor-doc-verify`.
+- Add `STYLE.md`, `templates/SKILL.md` and `scripts/lint_skills.py`; restructure `verify-first` and `agentic-rubric-audit` to the shared sections.
+- Follow the Agent Skills spec: paths relative to the skill folder; README no longer assumes one agent tool.
+- Remove the README link to a deleted repository.
+
 ## 0.1.0 — 2026-12-10
 
 - Add `verify-first`: verify names, behaviour and past conclusions before answering; disproof per hypothesis; a fix's test must fail without the fix.
