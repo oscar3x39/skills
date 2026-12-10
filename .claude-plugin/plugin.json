@@ -1,0 +1,8 @@
+{
+  "name": "skills",
+  "version": "0.1.0",
+  "description": "A growing collection of design principles for coding agents, as Claude Code skills.",
+  "author": { "name": "oscar3x39" },
+  "repository": "https://github.com/oscar3x39/skills",
+  "license": "MIT"
+}

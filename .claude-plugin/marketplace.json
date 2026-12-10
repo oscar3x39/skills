@@ -1,0 +1,16 @@
+{
+  "name": "oscar3x39-skills",
+  "owner": {
+    "name": "oscar3x39"
+  },
+  "metadata": {
+    "description": "A growing collection of design principles for coding agents, as Claude Code skills."
+  },
+  "plugins": [
+    {
+      "name": "skills",
+      "source": "./",
+      "description": "A growing collection of design principles for coding agents, as Claude Code skills."
+    }
+  ]
+}
