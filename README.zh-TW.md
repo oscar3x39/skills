@@ -57,6 +57,7 @@
 | [handover-runbook](skills/handover-runbook/SKILL.md) | 每個步驟都寫清楚在哪裡跑、要打什麼、應該看到什麼、怎麼復原。 |
 | [tech-debt-scan](skills/tech-debt-scan/SKILL.md) | 只列得出檔案與行號的技術債，依「風險 × 修改頻率」排序，用小而相容的步驟償還。 |
 | [supply-chain-audit](skills/supply-chain-audit/SKILL.md) | 說不出發布者是誰、為什麼這個版本安全之前，不要安裝。 |
+| [vulnerability-response](skills/vulnerability-response/SKILL.md) | 每個 CVE 警報都要以「已修」「已緩解」或「不受影響」結案，並附證據；急不急看漏洞碰不碰得到、有沒有對外暴露、是否已被利用，不只看分數。 |
 | [vendor-doc-verify](skills/vendor-doc-verify/SKILL.md) | 每個關於廠商的說法都附原文、網址與適用條件；其餘標成「推論」或「查無」。 |
 
 ## Career：人怎麼成長

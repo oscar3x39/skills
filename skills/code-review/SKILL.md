@@ -69,6 +69,10 @@ cite it. Flag a deviation from the pattern, not the pattern itself.
   [references/maintainer-review.md](references/maintainer-review.md), plus the
   "did it actually fix it" questions. The first asks "will this break
   something"; the second asks "is the bug gone on every path".
+- `self` and `pr`, when the diff takes outside input, touches auth, secrets
+  or crypto, or adds a dependency: also run
+  [references/security.md](references/security.md). It traces each input to
+  its sink and asks who can reach it.
 
 Name the safety premise first: the one fact the change depends on (for example
 "old and new code give the same output for every input"). Mark how it is
@@ -165,5 +169,6 @@ did not, and refuted findings that were dropped rather than sent.
 - [ ] Own design answers written before the author's were compared
 - [ ] Tests run; new tests fail with the fix removed
 - [ ] Every sent finding has location, trigger and damage, and survived refutation
+- [ ] Security pass run, or "not triggered" written, for diffs that take input or touch auth
 - [ ] Contract changes add only; consumers of changed contracts are listed
 - [ ] Cross-repo changes state merge order, deploy order and one-sided rollback

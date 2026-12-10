@@ -49,6 +49,7 @@ do them in the order of the table.
 | Know where a work item stands and who has the ball | work-status |
 | Find and rank technical debt | tech-debt-scan |
 | Install a package or add a dependency | supply-chain-audit |
+| Handle a CVE or security alert, or ask "are we affected" | vulnerability-response |
 | Know what a vendor, API or library supports | vendor-doc-verify |
 | Plan career growth, a promotion or the next job | career-compass |
 | Respond to a correction, or a mistake that came back | learning-loop |

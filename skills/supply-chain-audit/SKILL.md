@@ -70,7 +70,8 @@ On request, or on a regular schedule:
    a local link; find out what uses them.
 3. Run the ecosystem's audit command against project lockfiles, and check
    installed versions against current advisories for recent compromises.
-4. Report: suspicious, unused, and fine, with the reason for each.
+4. Report: suspicious, unused, and fine, with the reason for each. Known
+   vulnerabilities (CVEs) in project dependencies go to vulnerability-response.
 
 ### 6. Respond to a suspicious finding
 

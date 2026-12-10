@@ -39,6 +39,7 @@ learned before each new question.
 | Confusion across services or teams | architecture-map, api-handoff, work-status |
 | Handover or on-call pain | handover-runbook |
 | New dependencies nobody checked | supply-chain-audit |
+| Security alerts that pile up or get dismissed | vulnerability-response, code-review |
 
 - **A few:** at most five skills, from the rows the user named.
 - **Only the gaps:** run agentic-rubric-audit on the current setup and take

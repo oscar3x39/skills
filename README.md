@@ -81,6 +81,7 @@ dimension.
 | [handover-runbook](skills/handover-runbook/SKILL.md) | Every step says where it runs, what to type, what you should see, and how to undo it. |
 | [tech-debt-scan](skills/tech-debt-scan/SKILL.md) | List only debt you can point to, rank it by risk times change frequency, fix it in small compatible steps. |
 | [supply-chain-audit](skills/supply-chain-audit/SKILL.md) | Do not install until you can name the publisher and say why this exact version is safe. |
+| [vulnerability-response](skills/vulnerability-response/SKILL.md) | A CVE alert ends as fixed, mitigated or "not affected" with evidence; urgency comes from reachability, exposure and known exploitation, not the score alone. |
 | [vendor-doc-verify](skills/vendor-doc-verify/SKILL.md) | Every claim about a vendor carries its exact quote, URL and conditions; the rest is labelled inferred or not found. |
 
 ## Career: how the person grows

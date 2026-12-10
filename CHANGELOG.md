@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 — 2026-12-10
+
+- Add `vulnerability-response`: scan what is deployed on a schedule and on demand, triage each CVE by affected version, reachability, exposure and known exploitation (CISA KEV, EPSS), patch with the smallest fixing version and a rollback, check the running system, and record the decision. `references/scanners.md` lists osv-scanner, npm audit, pip-audit, govulncheck, cargo audit, composer audit and Dependabot alerts, checked against their docs.
+- `code-review` adds a security pass (`references/security.md`) for diffs that take outside input or touch auth, secrets or crypto: trace each input to its sink, check who may act on which object, and grade by who can reach it.
+- `start` and setup route security alerts to the new skill.
+
 ## 0.6.0 — 2026-12-10
 
 - Add `production-operations`: reads through paths that cannot write; every production write carries Where, What, Expect, Verify and Rollback and is run by a person; data fixes are counted, backed up, dry-run and batched.
