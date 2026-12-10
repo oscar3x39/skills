@@ -55,3 +55,51 @@ How it behaves:
 - Every flag, dismissal and block goes to `.agent/hook-log.jsonl`. Count
   dismissals per pattern each month: a pattern that is mostly dismissed is a
   false positive; remove it.
+
+## Retirement: log skill loads and remind every 30 days
+
+Wires [scripts/retire.py](../scripts/retire.py). Copy it to `.claude/hooks/`
+and merge into `.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/retire.py\" skill"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/retire.py\" remind"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+How it behaves:
+
+- The post-tool hook logs `{"hook": "skill-load", "skill": "<name>"}` when the
+  agent loads a skill. A skill the person starts by typing `/<name>` does not
+  go through the Skill tool, so it is not logged; count those by hand or
+  leave such skills out of the zero-hit judgment.
+- The tool input field `skill` is not in the hooks reference; it matches what
+  the Skill tool sends in eval traces. If a later version renames it, the
+  hook logs nothing: check that skill loads appear after wiring it.
+- Session-start output is added to the agent's context, so the reminder
+  reaches the agent, which tells the person.
+- `report` refuses to judge until the log covers the full window (60 days by
+  default).

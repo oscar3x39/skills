@@ -101,6 +101,16 @@ A gate that blocks work or guards a dangerous action skips nothing.
 ### 5. Retire what does not fire
 
 Every hook, rule and skill logs when it blocks, warns or loads. Every 30 days:
+[scripts/retire.py](scripts/retire.py) logs skill loads from a post-tool hook,
+counts hits per hook and skill, and reminds at session start when the review
+is due:
+
+```bash
+python3 scripts/retire.py report --days 60 --skills-dir skills   # zero-hit list
+python3 scripts/retire.py reviewed                               # after deciding each one
+```
+
+Then:
 
 - List those with zero hits in 60 days. Leave out the ones younger than that.
 - For each, decide: remove it, downgrade it (a blocking hook becomes a hint,
@@ -131,7 +141,7 @@ let the owner decide whether to close them.
 | Backlog is valid | 3. Hook or script that validates the file; writes only through the script | Hand edits produced duplicate and missing ids |
 | Repeats become mechanisms | 2. Skill, plus the script reporting "repeat of C-017" | The script detects the repeat; the fix needs judgment |
 | New gates replayed before blocking | 2. Skill, plus a replay command each gate supports | A gate that blocks normal work stops every session |
-| Retirement review | 3. Session-start hook that reminds every 30 days | Nobody remembers a monthly task |
+| Retirement review | 3. Session-start hook (`retire.py remind`) that reminds every 30 days | Nobody remembers a monthly task |
 | Changing permission rules or hook wiring | 4. Done by a human | The agent cannot widen its own permissions |
 
 ## Anti-patterns

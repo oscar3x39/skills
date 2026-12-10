@@ -51,6 +51,7 @@ do them in the order of the table.
 | Install a package or add a dependency | supply-chain-audit |
 | Handle a CVE or security alert, or ask "are we affected" | vulnerability-response |
 | Know what a vendor, API or library supports | vendor-doc-verify |
+| Research a question across many sources, compare options, or evaluate a company or tool | deep-research |
 | Plan career growth, a promotion or the next job | career-compass |
 | Respond to a correction, or a mistake that came back | learning-loop |
 | Improve the agent setup itself | agentic-rubric-audit, then the skill for the weakest dimension |

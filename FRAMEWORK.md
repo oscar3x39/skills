@@ -48,7 +48,7 @@ Rules of thumb:
 |---|---|---|
 | Governance | [permission-control](skills/permission-control/SKILL.md) | [change-risk](skills/change-risk/SKILL.md), [production-operations](skills/production-operations/SKILL.md), [supply-chain-audit](skills/supply-chain-audit/SKILL.md), [vulnerability-response](skills/vulnerability-response/SKILL.md) |
 | Isolation / Sandboxing | [permission-control](skills/permission-control/SKILL.md) | |
-| Verification | [verification-gates](skills/verification-gates/SKILL.md), [verify-first](skills/verify-first/SKILL.md) | [code-review](skills/code-review/SKILL.md), [vendor-doc-verify](skills/vendor-doc-verify/SKILL.md) |
+| Verification | [verification-gates](skills/verification-gates/SKILL.md), [verify-first](skills/verify-first/SKILL.md) | [code-review](skills/code-review/SKILL.md), [vendor-doc-verify](skills/vendor-doc-verify/SKILL.md), [deep-research](skills/deep-research/SKILL.md) |
 | Human-in-the-loop | [human-decision-points](skills/human-decision-points/SKILL.md) | [design-stress-review](skills/design-stress-review/SKILL.md) |
 | Context Engineering | [context-architecture](skills/context-architecture/SKILL.md), [token-economy](skills/token-economy/SKILL.md) | [architecture-map](skills/architecture-map/SKILL.md), [api-handoff](skills/api-handoff/SKILL.md), [handover-runbook](skills/handover-runbook/SKILL.md) |
 | Orchestration | [context-architecture](skills/context-architecture/SKILL.md) | |

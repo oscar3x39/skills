@@ -1,7 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.8.0 — 2026-12-10
 
+New tagline: Agent Skills that make fewer mistakes, work faster and keep evolving.
+
+- Add `deep-research`: research across sources into a cited report; each claim has a quote, URL, date, source rank and confidence label, indirect evidence stays a hypothesis, and contrary signals stay in.
+- Add `learning-loop/scripts/retire.py`: a post-tool hook logs skill loads, `report` lists hooks and skills with zero hits in 60 days, a session-start hook reminds every 30 days. Seven tests.
+- Add `scripts/eval_cost.py`: turns, cost and seconds per case, with and without the plugin. On the current suite the plugin costs 1.4 more turns and about 64% more per run for the same score on 14 of 16 cases; recorded in `evals/RESULTS.md`.
+- README: production-facing skills (change-risk, production-operations, api-handoff, handover-runbook, vulnerability-response) move into a "High stakes" group. Who it is for / not for rewritten for the new tagline; one-shot questions are listed as not a fit, with the eval numbers.
+- README: new tagline (Agent Skills that make fewer mistakes, work faster and keep evolving). Who it is for adds engineers who build with an agent daily; Who it is not for no longer calls the skills brakes. Plugin and marketplace descriptions follow the tagline.
 - Add `evals/`: sixteen `claude plugin eval` cases, each run with and without the plugin; six are held out to check that description changes generalize. Results in `evals/RESULTS.md`.
 - Rewrite the descriptions of verify-first, debugging, production-operations, code-review, human-decision-points and verification-gates around the situations users describe. In evals the targeted skill loaded in 20 of 30 runs (was 5) on the original cases and 4 of 18 (was 1) on held-out cases.
 

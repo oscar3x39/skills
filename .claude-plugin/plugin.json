@@ -1,7 +1,7 @@
 {
   "name": "skills",
-  "version": "0.7.1",
-  "description": "Agent Skills for engineers who own production: verify before claiming, ask before risking, keep a rollback.",
+  "version": "0.8.0",
+  "description": "Agent Skills that make fewer mistakes, work faster and keep evolving: verify before claiming, ask before risking, keep a rollback.",
   "author": {
     "name": "oscar3x39"
   },

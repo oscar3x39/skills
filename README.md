@@ -2,12 +2,14 @@
 
 English | [繁體中文](README.zh-TW.md)
 
-[Agent Skills](https://agentskills.io) for engineers who answer for production.
-They make an AI agent verify before it claims, ask before it takes a risk, and
-leave a rollback for every change. Workflows, a framework for setting up the
-agent, and career practices, written from a backend maintainer's view and plain
-enough for any skills-compatible agent to load, or for a person to read as a
-playbook.
+[Agent Skills](https://agentskills.io) that make fewer mistakes, work faster,
+and keep evolving. They make an AI agent verify before it claims, ask before
+it takes a risk, and leave a rollback for every change, so work is done once
+instead of redone. Corrections are logged, repeats become automatic checks,
+and rules that stop helping are retired. Workflows, a framework for setting up
+the agent, and career practices, written from a backend maintainer's view and
+plain enough for any skills-compatible agent to load, or for a person to read
+as a playbook.
 
 Each skill is one idea taken from the author's own daily agent setup; the repo
 holds the rules, not the evidence, so judge them on your own work. New ones are
@@ -18,24 +20,30 @@ the plugin is in [evals/RESULTS.md](evals/RESULTS.md).
 
 ## Who it is for
 
-- Senior engineers, tech leads and team leads who own releases, incidents,
-  handovers and reviews, and are bringing an agent into that work.
-- Backend and platform engineers whose systems hold production data and have
-  downstream consumers.
+- Engineers who build with an AI agent every day and want fewer mistakes, less
+  rework, and a setup that gets better the longer they use it.
 - Anyone setting up an AI development environment for a team who wants it
   disciplined from day one.
+- Senior engineers and leads who own releases, incidents, handovers and
+  reviews: the [high-stakes](#high-stakes-when-a-mistake-is-expensive) skills
+  are written for that work.
 - Engineers working toward staff level: the trade-offs here (judgment backed
   by numbers, consistency across services, rules that retire) are that level's
   habits.
 
 ## Who it is not for
 
-- Side projects, pure frontend work and prototypes: with no production and no
-  rollback to protect, the rules feel slow.
-- Getting an agent to write more code, faster: these skills are brakes, not
-  an accelerator.
-- Engineers new to the job: many skills assume you have lived through an
-  incident or a handover.
+- Quick one-shot questions: on those the plugin adds turns and cost without
+  changing the answer (see [evals/RESULTS.md](evals/RESULTS.md)). The gain is
+  in multi-step work, where a wrong step costs a redo.
+- Getting an agent to write more code with no checks: the speed here comes
+  from less rework, not from skipping verification.
+- Throwaway prototypes: with nothing to protect, the high-stakes skills feel
+  slow. Take only what helps.
+
+New to the job? Start with [verify-first](skills/verify-first/SKILL.md) and
+[learning-loop](skills/learning-loop/SKILL.md); several other skills assume you
+have lived through an incident or a handover.
 
 If only one or two skills fit you, take just those; see
 [Three ways to use it](#three-ways-to-use-it).
@@ -75,16 +83,24 @@ dimension.
 | [design-stress-review](skills/design-stress-review/SKILL.md) | Stress-test a plan before building it: safety, product, architecture, contract, debt, maintainability. Settle open decisions one at a time. |
 | [code-review](skills/code-review/SKILL.md) | Contract review before code, self-review before handover, maintainer review of others' PRs. A finding names the input, the moment, the damage and the line. |
 | [debugging](skills/debugging/SKILL.md) | No conclusion without a command you ran that shows it, on the symptom the user reported. |
+| [architecture-map](skills/architecture-map/SKILL.md) | Never conclude a relationship between two services from one side only. |
+| [work-status](skills/work-status/SKILL.md) | Place a work item on one fixed stage, show evidence for every stage before it, and name who has the ball. |
+| [tech-debt-scan](skills/tech-debt-scan/SKILL.md) | List only debt you can point to, rank it by risk times change frequency, fix it in small compatible steps. |
+| [supply-chain-audit](skills/supply-chain-audit/SKILL.md) | Do not install until you can name the publisher and say why this exact version is safe. |
+| [vendor-doc-verify](skills/vendor-doc-verify/SKILL.md) | Every claim about a vendor carries its exact quote, URL and conditions; the rest is labelled inferred or not found. |
+| [deep-research](skills/deep-research/SKILL.md) | Every claim in a research report carries its source and a confidence label; indirect evidence is a hypothesis, and the evidence against the conclusion stays in. |
+
+## High stakes: when a mistake is expensive
+
+Use these when a mistake reaches production, another team or a release.
+
+| Skill | The idea |
+|---|---|
 | [change-risk](skills/change-risk/SKILL.md) | Decide go or no-go from the diff between what actually runs and the target, with rollback written before deploy. |
 | [production-operations](skills/production-operations/SKILL.md) | The agent reads through paths that cannot write; every write names host, effect, check and rollback before a person runs it. |
 | [api-handoff](skills/api-handoff/SKILL.md) | The integration to-do is what the deployed backend serves minus what the consumer already uses; check both sides and put the answer on the first screen. |
-| [architecture-map](skills/architecture-map/SKILL.md) | Never conclude a relationship between two services from one side only. |
-| [work-status](skills/work-status/SKILL.md) | Place a work item on one fixed stage, show evidence for every stage before it, and name who has the ball. |
 | [handover-runbook](skills/handover-runbook/SKILL.md) | Every step says where it runs, what to type, what you should see, and how to undo it. |
-| [tech-debt-scan](skills/tech-debt-scan/SKILL.md) | List only debt you can point to, rank it by risk times change frequency, fix it in small compatible steps. |
-| [supply-chain-audit](skills/supply-chain-audit/SKILL.md) | Do not install until you can name the publisher and say why this exact version is safe. |
 | [vulnerability-response](skills/vulnerability-response/SKILL.md) | A CVE alert ends as fixed, mitigated or "not affected" with evidence; urgency comes from reachability, exposure and known exploitation, not the score alone. |
-| [vendor-doc-verify](skills/vendor-doc-verify/SKILL.md) | Every claim about a vendor carries its exact quote, URL and conditions; the rest is labelled inferred or not found. |
 
 ## Career: how the person grows
 

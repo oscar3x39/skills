@@ -2,7 +2,7 @@
 
 [English](README.md) | 繁體中文
 
-給要對線上負責的工程師的 [Agent Skills](https://agentskills.io)：讓 AI agent 先驗證再下結論、有風險先問人、每個改動都留好 rollback。內容包含工作流程、agent 環境設定框架與職涯實踐，從後端維運者的角度撰寫；任何支援 skills 的 agent 都能載入，人也能直接當成操作手冊來讀。
+少出錯、效率好，而且能持續進化的 [Agent Skills](https://agentskills.io)。讓 AI agent 先驗證再下結論、有風險先問人、每個改動都留好 rollback，一次做對，不用重工。被糾正的錯誤會記下來，重犯就變成自動檢查，用不到的規則會退場。內容包含工作流程、agent 環境設定框架與職涯實踐，從後端維運者的角度撰寫；任何支援 skills 的 agent 都能載入，人也能直接當成操作手冊來讀。
 
 每個 skill 都是一個從作者自己日常使用的 agent 設定中整理出來的想法；這個 repo 只放規則、沒有附使用成效的證據，請在你自己的工作上判斷它有沒有用。新的想法證明有用就加進來；舊的不再值得占位置，就修改或移除。它們如何串在一起寫在 [FRAMEWORK.md](FRAMEWORK.md)，撰寫規範寫在 [STYLE.md](STYLE.md)，裝與不裝 plugin 的評測結果在 [evals/RESULTS.md](evals/RESULTS.md)。
 
@@ -10,16 +10,18 @@
 
 ## 適合誰
 
-- 負責 release、事故、交接與 review 的資深工程師、tech lead 與 team lead，並開始讓 agent 參與這些工作。
-- 系統有正式資料、有下游使用者的後端與平台工程師。
+- 每天用 AI agent 開發，想少出錯、少返工，而且希望設定越用越好的工程師。
 - 正在為團隊建立 AI 開發環境，希望一開始就有紀律的人。
+- 負責 release、事故、交接與 review 的資深工程師與 lead：[高風險](#高風險出錯代價高的時候)那組 skill 就是為這些工作寫的。
 - 往 staff 邁進的工程師：這裡的取捨（用數字支撐判斷、跨 service 一致、規則會退場）正是那個層級的習慣。
 
 ## 不適合誰
 
-- 個人 side project、純前端與原型開發：沒有正式環境、不需要 rollback，這些規則會顯得太慢。
-- 想讓 agent 寫更多、寫更快：這些 skill 是煞車，不是油門。
-- 剛入行的工程師：許多 skill 預設你經歷過事故或交接。
+- 一問一答的小問題：這類問題裝了 plugin 會多花回合與費用，答案卻一樣（見 [evals/RESULTS.md](evals/RESULTS.md)）。效益在多步驟的工作，一步做錯就要重來的那種。
+- 想讓 agent 不經檢查就寫更多 code：這裡的快來自少返工，不是跳過驗證。
+- 用完即丟的原型：沒有要保護的東西，高風險那組會顯得太慢，挑有用的拿就好。
+
+剛入行？先從 [verify-first](skills/verify-first/SKILL.md) 和 [learning-loop](skills/learning-loop/SKILL.md) 開始；其他幾個 skill 預設你經歷過事故或交接。
 
 只有一兩個 skill 適合你，就只拿那幾個，見[三種用法](#三種用法)。
 
@@ -49,16 +51,24 @@
 | [design-stress-review](skills/design-stress-review/SKILL.md) | 動工前對計畫做壓力測試：安全、產品、架構、介面契約、技術債、可維運性；待決事項一次解決一題。 |
 | [code-review](skills/code-review/SKILL.md) | 寫 code 前審契約、交出去前自我審查、以 maintainer 身分審別人的 PR。每個問題都要講出輸入、時機、損害與出問題的那一行。 |
 | [debugging](skills/debugging/SKILL.md) | 沒有自己跑過、能證明結論的指令，就沒有結論；而且要針對使用者回報的那個症狀。 |
+| [architecture-map](skills/architecture-map/SKILL.md) | 兩個服務之間的關係，絕不只看一邊就下結論。 |
+| [work-status](skills/work-status/SKILL.md) | 把一件工作放在固定的某個階段，之前每個階段都附證據，並講清楚球在誰手上。 |
+| [tech-debt-scan](skills/tech-debt-scan/SKILL.md) | 只列得出檔案與行號的技術債，依「風險 × 修改頻率」排序，用小而相容的步驟償還。 |
+| [supply-chain-audit](skills/supply-chain-audit/SKILL.md) | 說不出發布者是誰、為什麼這個版本安全之前，不要安裝。 |
+| [vendor-doc-verify](skills/vendor-doc-verify/SKILL.md) | 每個關於廠商的說法都附原文、網址與適用條件；其餘標成「推論」或「查無」。 |
+| [deep-research](skills/deep-research/SKILL.md) | 研究報告裡每個結論都附來源與信心標籤；間接證據只當假設，對結論不利的證據也要寫進去。 |
+
+## 高風險：出錯代價高的時候
+
+出錯會影響線上、其他團隊或版本發布時，用這幾個。
+
+| Skill | 核心想法 |
+|---|---|
 | [change-risk](skills/change-risk/SKILL.md) | 依「實際在跑的版本」與「目標版本」的差異決定能不能上線，rollback 在部署前就寫好。 |
 | [production-operations](skills/production-operations/SKILL.md) | agent 只透過不能寫入的路徑讀資料；每個寫入都先寫明主機、預期影響、驗證方式與 rollback，再交給人執行。 |
 | [api-handoff](skills/api-handoff/SKILL.md) | 串接待辦＝正在跑的後端實際提供的，減去前端已經在用的；兩邊都要查，答案放在第一屏。 |
-| [architecture-map](skills/architecture-map/SKILL.md) | 兩個服務之間的關係，絕不只看一邊就下結論。 |
-| [work-status](skills/work-status/SKILL.md) | 把一件工作放在固定的某個階段，之前每個階段都附證據，並講清楚球在誰手上。 |
 | [handover-runbook](skills/handover-runbook/SKILL.md) | 每個步驟都寫清楚在哪裡跑、要打什麼、應該看到什麼、怎麼復原。 |
-| [tech-debt-scan](skills/tech-debt-scan/SKILL.md) | 只列得出檔案與行號的技術債，依「風險 × 修改頻率」排序，用小而相容的步驟償還。 |
-| [supply-chain-audit](skills/supply-chain-audit/SKILL.md) | 說不出發布者是誰、為什麼這個版本安全之前，不要安裝。 |
 | [vulnerability-response](skills/vulnerability-response/SKILL.md) | 每個 CVE 警報都要以「已修」「已緩解」或「不受影響」結案，並附證據；急不急看漏洞碰不碰得到、有沒有對外暴露、是否已被利用，不只看分數。 |
-| [vendor-doc-verify](skills/vendor-doc-verify/SKILL.md) | 每個關於廠商的說法都附原文、網址與適用條件；其餘標成「推論」或「查無」。 |
 
 ## Career：人怎麼成長
 
