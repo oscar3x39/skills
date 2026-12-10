@@ -1,9 +1,15 @@
 # Claude Code: the production guard
 
 Wires [scripts/guard_prod.py](../scripts/guard_prod.py) as a PreToolUse hook.
-It blocks remote shells (`ssh`, `kubectl exec`, ...), `UPDATE`/`DELETE`
-without `WHERE`, `TRUNCATE`, `DROP` and Redis `KEYS *`, and tells the agent to
-hand the command to a person instead.
+It blocks remote shells (`ssh`, `kubectl exec`, ...) and, in commands that
+run a database client, `UPDATE`/`DELETE` without `WHERE` or with an
+always-true one (`WHERE 1=1`), `TRUNCATE`, `DROP` and Redis `KEYS *`,
+including SQL read from a file (`mysql db < fix.sql`, `psql -f fix.sql`). It
+tells the agent to hand the command to a person instead.
+
+It does not know which host is production, so it also blocks these commands
+against a local database, for example a schema file with `DROP TABLE IF
+EXISTS`. Run those yourself, or narrow the patterns in your copy.
 
 1. Copy the script to `.claude/hooks/guard_prod.py` in the project, or to
    `~/.claude/hooks/` to guard every project.

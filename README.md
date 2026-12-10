@@ -9,8 +9,9 @@ agent, and career practices, written from a backend maintainer's view and plain
 enough for any skills-compatible agent to load, or for a person to read as a
 playbook.
 
-Each skill is one idea that held up in daily use. New ones are added as they
-prove themselves; old ones are revised or removed when they stop paying for
+Each skill is one idea taken from the author's own daily agent setup; the repo
+holds the rules, not the evidence, so judge them on your own work. New ones are
+added as they prove themselves; old ones are revised or removed when they stop paying for
 their place. How they fit together is in [FRAMEWORK.md](FRAMEWORK.md); how
 they are written is in [STYLE.md](STYLE.md).
 

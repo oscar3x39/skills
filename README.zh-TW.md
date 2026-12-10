@@ -4,7 +4,7 @@
 
 給要對線上負責的工程師的 [Agent Skills](https://agentskills.io)：讓 AI agent 先驗證再下結論、有風險先問人、每個改動都留好 rollback。內容包含工作流程、agent 環境設定框架與職涯實踐，從後端維運者的角度撰寫；任何支援 skills 的 agent 都能載入，人也能直接當成操作手冊來讀。
 
-每個 skill 都是一個在日常工作中經得起考驗的想法。新的想法證明有用就加進來；舊的不再值得占位置，就修改或移除。它們如何串在一起寫在 [FRAMEWORK.md](FRAMEWORK.md)，撰寫規範寫在 [STYLE.md](STYLE.md)。
+每個 skill 都是一個從作者自己日常使用的 agent 設定中整理出來的想法；這個 repo 只放規則、沒有附使用成效的證據，請在你自己的工作上判斷它有沒有用。新的想法證明有用就加進來；舊的不再值得占位置，就修改或移除。它們如何串在一起寫在 [FRAMEWORK.md](FRAMEWORK.md)，撰寫規範寫在 [STYLE.md](STYLE.md)。
 
 > skill 本文為英文。英文版 [README.md](README.md) 為準，本頁為對照翻譯。
 

@@ -64,6 +64,26 @@ class GuardTest(Sandbox):
                         "redis-cli --scan --pattern 'user:*'"]:
             self.assertEqual(self.bash(command), 0, command)
 
+    def test_always_true_where_and_wrapped_shells_block(self):
+        for command in ["psql -c \"DELETE FROM users WHERE 1=1\"", "psql -c 'DELETE FROM users WHERE true'",
+                        "psql -c \"DELETE FROM users WHERE '1'='1'\"", "sudo ssh db1",
+                        "bash -c \"ssh db1\"", "env A=1 ssh db1", "timeout 5 ssh db1"]:
+            self.assertEqual(self.bash(command), 2, command)
+
+    def test_mentions_are_not_commands(self):
+        for command in ["git commit -m \"fix ssh config\"", "grep -r ssh .",
+                        "echo \"UPDATE docs SET x\" > notes.txt",
+                        "psql -c \"UPDATE a SET x=1 WHERE 1=1 AND id=5\""]:
+            self.assertEqual(self.bash(command), 0, command)
+
+    def test_sql_read_from_a_file_is_checked(self):
+        self.write("fix.sql", "BEGIN;\nDELETE FROM users;\nCOMMIT;\n")
+        self.write("ok.sql", "UPDATE users SET active = false WHERE id = 7;\n")
+        event = lambda c: json.dumps({"tool_name": "Bash", "cwd": self.dir, "tool_input": {"command": c}})
+        self.assertEqual(self.run_script(GUARD, stdin=event("mysql prod < fix.sql"))[0], 2)
+        self.assertEqual(self.run_script(GUARD, stdin=event("psql -f fix.sql"))[0], 2)
+        self.assertEqual(self.run_script(GUARD, stdin=event("mysql prod < ok.sql"))[0], 0)
+
     def test_other_tools_pass_and_bad_input_blocks(self):
         code, _ = self.run_script(GUARD, stdin=json.dumps({"tool_name": "Read", "tool_input": {}}))
         self.assertEqual(code, 0)

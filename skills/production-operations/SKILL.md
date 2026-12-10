@@ -37,7 +37,7 @@ written next to the action.
 No read-only path exists: say so, give the read command to a person as in
 step 5, and propose adding the path.
 
-To enforce this step and step 4 in Claude Code, wire
+To catch the common mistakes in this step and step 4 in Claude Code, wire
 [scripts/guard_prod.py](scripts/guard_prod.py) as a pre-tool hook; see
 [references/claude-code.md](references/claude-code.md).
 

@@ -32,12 +32,12 @@ Done when the line names a deliverable, not an activity.
 
 ### 3. Classify the task
 
-Pick the first row that matches. If two rows fit, the task is two tasks:
+Pick the first row that matches. verify-first is not a route: it applies to
+every task (step 4). If two rows fit, the task is two tasks:
 do them in the order of the table.
 
 | The user wants to | Load |
 |---|---|
-| Know how something behaves, or get a command, query or code that names real things | verify-first |
 | Know who calls whom or who owns data across services | architecture-map |
 | Fix something broken, slow or wrong | debugging |
 | Ship a release, upgrade or migration | change-risk |

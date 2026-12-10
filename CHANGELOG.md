@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.1 — 2026-12-10
+
+Fixes from an independent review.
+
+- `guard_prod.py` no longer blocks words that only mention a command (`git commit -m "fix ssh config"`, `grep -r ssh .`, SQL echoed into a note). `ssh` counts only where a command starts; SQL rules apply only to commands that run a database client. It now also blocks `WHERE 1=1` and `WHERE true`, and checks SQL read from a file (`< fix.sql`, `-f`, `source`). The docs say it catches common mistakes, not that it enforces.
+- `verify-first`: proving a test fails without the fix now sets aside only the fix's source files (`git stash push -u -- <files>`). The old `git diff` recipe also removed a test added to an existing file.
+- `start`: verify-first is a rule for every task, not the first route, which used to match almost every task.
+- Corrected in the docs: `stop_gate.py` (0.6.0) records whatever command it is given and lets the second stop through; it is a reminder, not proof that tests ran.
+- README no longer says each skill "held up in daily use"; it says where they come from and that the repo holds no evidence.
+
 ## 0.7.0 — 2026-12-10
 
 - Add `vulnerability-response`: scan what is deployed on a schedule and on demand, triage each CVE by affected version, reachability, exposure and known exploitation (CISA KEV, EPSS), patch with the smallest fixing version and a rollback, check the running system, and record the decision. `references/scanners.md` lists osv-scanner, npm audit, pip-audit, govulncheck, cargo audit, composer audit and Dependabot alerts, checked against their docs.

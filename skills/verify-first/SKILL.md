@@ -85,9 +85,11 @@ cannot point to that, write *unverified*, not a conclusion.
 A test, guard or lint added with a bug fix proves nothing until it has failed
 without the fix.
 
-1. Save the fix as a patch, remove it: `git diff > fix.patch && git apply -R fix.patch`
+1. Set aside the fix and keep the test: `git stash push -u -- <the fix's
+   source files>`. Name only source files, never the test files. If the fix
+   and the test share a file, remove the fix lines by hand.
 2. Run the new test. It must fail, on the assertion you expect.
-3. Put the fix back: `git apply fix.patch`. Run again. It must pass.
+3. Put the fix back: `git stash pop`. Run again. It must pass.
 
 Report both runs: "without the fix: 2 failed; with the fix: all passed". If you
 did not do this, write "new test not checked against the unfixed code", not
