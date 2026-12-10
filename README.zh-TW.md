@@ -1,0 +1,86 @@
+# skills
+
+[English](README.md) | 繁體中文
+
+這是一份持續更新的工程原則、工作流程與職涯實踐，以 [Agent Skills](https://agentskills.io) 格式撰寫：每個 skill 都是一個純 Markdown 資料夾，任何支援 skills 的 AI agent 都能載入，人也能直接當成操作手冊來讀。
+
+每個 skill 都是一個在日常工作中經得起考驗的想法。新的想法證明有用就加進來；舊的不再值得占位置，就修改或移除。它們如何串在一起寫在 [FRAMEWORK.md](FRAMEWORK.md)，撰寫規範寫在 [STYLE.md](STYLE.md)。
+
+> skill 本文為英文。英文版 [README.md](README.md) 為準，本頁為對照翻譯。
+
+## Framework：agent 環境怎麼搭
+
+先用評分標準找出弱項，再套用對應維度的 skill。
+
+| Skill | 核心想法 |
+|---|---|
+| [agentic-rubric-audit](skills/agentic-rubric-audit/SKILL.md) | 依「適不適合」與「證據」評分 agent 環境，而不是看機制有多少。系統 11 維度、個人 5 維度，0–3 分，Unknown 與 N/A 照實標示。 |
+| [permission-control](skills/permission-control/SKILL.md) | 依「可能弄壞什麼」為動作分級，每條規則放在真正能強制的那一層：deny 規則、hook、sandbox、MCP server 這類窄口。 |
+| [verification-gates](skills/verification-gates/SKILL.md) | 「完成」＝最後一次修改之後有一次通過的測試；風險越高要的證據越多，而且由寫的人以外的人檢查。 |
+| [human-decision-points](skills/human-decision-points/SKILL.md) | 有些決定永遠屬於人；其餘的先找兩全其美的選項，再為代價評分，某個選項明顯領先就直接做。 |
+| [context-architecture](skills/context-architecture/SKILL.md) | 常駐載入的檔案只放索引，細節需要時才載入，大量閱讀交給 sub-agent，只回傳結論。 |
+| [learning-loop](skills/learning-loop/SKILL.md) | 把每次被糾正記成資料，重犯的變成機制，擋不到任何事的規則就退場。 |
+
+## Workflows：工作怎麼做
+
+| Skill | 核心想法 |
+|---|---|
+| [verify-first](skills/verify-first/SKILL.md) | 回答前先對照第一手來源確認每個名稱、行為與過去的結論；確認不了就說缺什麼，不要猜。 |
+| [design-stress-review](skills/design-stress-review/SKILL.md) | 動工前對計畫做壓力測試：安全、產品、架構、介面契約、技術債、可維運性；待決事項一次解決一題。 |
+| [code-review](skills/code-review/SKILL.md) | 寫 code 前審契約、交出去前自我審查、以 maintainer 身分審別人的 PR。每個問題都要講出輸入、時機、損害與出問題的那一行。 |
+| [debugging](skills/debugging/SKILL.md) | 沒有自己跑過、能證明結論的指令，就沒有結論；而且要針對使用者回報的那個症狀。 |
+| [change-risk](skills/change-risk/SKILL.md) | 依「實際在跑的版本」與「目標版本」的差異決定能不能上線，rollback 在部署前就寫好。 |
+| [architecture-map](skills/architecture-map/SKILL.md) | 兩個服務之間的關係，絕不只看一邊就下結論。 |
+| [work-status](skills/work-status/SKILL.md) | 把一件工作放在固定的某個階段，之前每個階段都附證據，並講清楚球在誰手上。 |
+| [handover-runbook](skills/handover-runbook/SKILL.md) | 每個步驟都寫清楚在哪裡跑、要打什麼、應該看到什麼、怎麼復原。 |
+| [tech-debt-scan](skills/tech-debt-scan/SKILL.md) | 只列得出檔案與行號的技術債，依「風險 × 修改頻率」排序，用小而相容的步驟償還。 |
+| [supply-chain-audit](skills/supply-chain-audit/SKILL.md) | 說不出發布者是誰、為什麼這個版本安全之前，不要安裝。 |
+| [vendor-doc-verify](skills/vendor-doc-verify/SKILL.md) | 每個關於廠商的說法都附原文、網址與適用條件；其餘標成「推論」或「查無」。 |
+
+## Career：人怎麼成長
+
+| Skill | 核心想法 |
+|---|---|
+| [career-compass](skills/career-compass/SKILL.md) | 特質說明為什麼某個落差難補；行為才能補上；證據證明補上了。使用公共領域的五大人格測驗（IPIP-50）、有出處的目標職位（下一份工作或內部升遷）、最多三個落差，並定期檢查。 |
+
+## 使用方式
+
+**支援 Agent Skills 的 agent：** 把 `skills/` 裡的資料夾複製到你的 agent 讀取 skills 的目錄。skill 內的路徑都以它自己的資料夾為基準。
+
+**Claude Code**，以 plugin 安裝：
+
+```
+/plugin marketplace add oscar3x39/skills
+/plugin install skills@oscar3x39-skills
+```
+
+安裝後會加上命名空間，例如 `/skills:code-review`。若手動複製到 `~/.claude/skills/`，則不需要前綴。
+
+**不支援 skills 的 agent：** 把 `SKILL.md` 的內容貼進 agent 的指示檔（例如 `AGENTS.md`）或 system prompt。只載入需要的，每一份都會占用 context。
+
+**人：** 每個 skill 都能當成附檢查清單的操作手冊來讀。從 [FRAMEWORK.md](FRAMEWORK.md) 開始。
+
+## 收錄標準
+
+1. **它修好過真實、反覆發生的問題**，而不是假想的問題。
+2. **它是通用的。** 不含公司、產品、客戶或特定技術棧的細節；範例都是虛構的。
+3. **它可以被檢查。** 寫清楚要驗證什麼、什麼算證據。每次都必須成立的規則，要寫明由哪一層強制。
+4. **它遵守 [STYLE.md](STYLE.md)**，並通過 lint。
+
+## 新增 skill
+
+1. 把 [templates/SKILL.md](templates/SKILL.md) 複製成 `skills/<name>/SKILL.md` 並填寫。細節放 `references/`，計算放 `scripts/`。
+2. 在上方對應的表格加一列（[README.md](README.md) 與本頁都要加），並在 [CHANGELOG.md](CHANGELOG.md) 加一行。
+3. 執行檢查：
+
+   ```bash
+   python3 scripts/lint_skills.py
+   python3 -m unittest discover tests
+   claude plugin validate ./      # 只有使用 Claude Code plugin 時需要
+   ```
+
+4. 更新 `.claude-plugin/plugin.json` 的 `version`。
+
+## 授權
+
+[MIT](LICENSE)

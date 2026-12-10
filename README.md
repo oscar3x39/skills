@@ -1,6 +1,8 @@
 # skills
 
-A growing collection of engineering principles and workflows, written as
+English | [繁體中文](README.zh-TW.md)
+
+A growing collection of engineering principles, workflows and career practices, written as
 [Agent Skills](https://agentskills.io): plain Markdown folders that any
 skills-compatible AI agent can load, and that a person can read as a playbook.
 
@@ -39,6 +41,12 @@ dimension.
 | [supply-chain-audit](skills/supply-chain-audit/SKILL.md) | Do not install until you can name the publisher and say why this exact version is safe. |
 | [vendor-doc-verify](skills/vendor-doc-verify/SKILL.md) | Every claim about a vendor carries its exact quote, URL and conditions; the rest is labelled inferred or not found. |
 
+## Career: how the person grows
+
+| Skill | The idea |
+|---|---|
+| [career-compass](skills/career-compass/SKILL.md) | Traits explain why a gap is hard; behaviours close it; evidence shows it closed. Public-domain Big Five test (IPIP-50), a sourced target for the next job or promotion, at most three gaps, regular check-ins. |
+
 ## Use
 
 **Any agent that supports Agent Skills:** copy a folder from `skills/` into the
@@ -75,7 +83,8 @@ ones you need; each costs context.
 
 1. Copy [templates/SKILL.md](templates/SKILL.md) to `skills/<name>/SKILL.md` and
    fill it in. Detail goes in `references/`; arithmetic goes in `scripts/`.
-2. Add a row to the right table above and a line to [CHANGELOG.md](CHANGELOG.md).
+2. Add a row to the right table above, in both [README.md](README.md) and
+   [README.zh-TW.md](README.zh-TW.md), and a line to [CHANGELOG.md](CHANGELOG.md).
 3. Run the checks:
 
    ```bash

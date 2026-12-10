@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — 2026-12-10
+
+- Add `career-compass`: IPIP-50 Big Five test with `scripts/big_five.py`, role targets for the next job or promotion, gap plan and check-ins.
+- Add `README.zh-TW.md`.
+
 ## 0.2.0 — 2026-12-10
 
 - Add the framework: `FRAMEWORK.md` (assess → remedy → enforce → retire; five enforcement layers; rubric-to-skill map).
