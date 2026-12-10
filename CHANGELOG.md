@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 — 2026-12-10
+
+- Add `token-economy`: narrow reads, logs out of the context, fixed tools with capped output, sub-agents for condensing.
+- Add `api-handoff`: API spec and integration to-do templates, built from the deployed backend minus what the consumer already uses.
+
 ## 0.3.0 — 2026-12-10
 
 - Add `career-compass`: IPIP-50 Big Five test with `scripts/big_five.py`, role targets for the next job or promotion, gap plan and check-ins.

@@ -23,6 +23,7 @@ dimension.
 | [verification-gates](skills/verification-gates/SKILL.md) | "Done" means a passing test run after the last edit, with evidence that grows with risk, checked by someone other than the writer. |
 | [human-decision-points](skills/human-decision-points/SKILL.md) | Some decisions always belong to a human; for the rest, look for the option that gets both benefits, score the costs, and act when one clearly leads. |
 | [context-architecture](skills/context-architecture/SKILL.md) | Keep the always-loaded file to an index, load detail on demand, and send bulk reading to sub-agents that return conclusions. |
+| [token-economy](skills/token-economy/SKILL.md) | Put only conclusions into the context: locate before reading, filter before printing, write bulk output to files, let a script or sub-agent condense. |
 | [learning-loop](skills/learning-loop/SKILL.md) | Log corrections as data, turn repeats into mechanisms, and retire rules that prevent nothing. |
 
 ## Workflows: how the work is done
@@ -34,6 +35,7 @@ dimension.
 | [code-review](skills/code-review/SKILL.md) | Contract review before code, self-review before handover, maintainer review of others' PRs. A finding names the input, the moment, the damage and the line. |
 | [debugging](skills/debugging/SKILL.md) | No conclusion without a command you ran that shows it, on the symptom the user reported. |
 | [change-risk](skills/change-risk/SKILL.md) | Decide go or no-go from the diff between what actually runs and the target, with rollback written before deploy. |
+| [api-handoff](skills/api-handoff/SKILL.md) | The integration to-do is what the deployed backend serves minus what the consumer already uses; check both sides and put the answer on the first screen. |
 | [architecture-map](skills/architecture-map/SKILL.md) | Never conclude a relationship between two services from one side only. |
 | [work-status](skills/work-status/SKILL.md) | Place a work item on one fixed stage, show evidence for every stage before it, and name who has the ball. |
 | [handover-runbook](skills/handover-runbook/SKILL.md) | Every step says where it runs, what to type, what you should see, and how to undo it. |

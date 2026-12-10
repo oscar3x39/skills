@@ -50,7 +50,7 @@ Rules of thumb:
 | Isolation / Sandboxing | [permission-control](skills/permission-control/SKILL.md) | |
 | Verification | [verification-gates](skills/verification-gates/SKILL.md), [verify-first](skills/verify-first/SKILL.md) | [code-review](skills/code-review/SKILL.md), [vendor-doc-verify](skills/vendor-doc-verify/SKILL.md) |
 | Human-in-the-loop | [human-decision-points](skills/human-decision-points/SKILL.md) | [design-stress-review](skills/design-stress-review/SKILL.md) |
-| Context Engineering | [context-architecture](skills/context-architecture/SKILL.md) | [architecture-map](skills/architecture-map/SKILL.md), [handover-runbook](skills/handover-runbook/SKILL.md) |
+| Context Engineering | [context-architecture](skills/context-architecture/SKILL.md), [token-economy](skills/token-economy/SKILL.md) | [architecture-map](skills/architecture-map/SKILL.md), [api-handoff](skills/api-handoff/SKILL.md), [handover-runbook](skills/handover-runbook/SKILL.md) |
 | Orchestration | [context-architecture](skills/context-architecture/SKILL.md) | |
 | Self-Improving | [learning-loop](skills/learning-loop/SKILL.md) | [tech-debt-scan](skills/tech-debt-scan/SKILL.md) |
 | Observability | [learning-loop](skills/learning-loop/SKILL.md) | [debugging](skills/debugging/SKILL.md), [work-status](skills/work-status/SKILL.md) |
