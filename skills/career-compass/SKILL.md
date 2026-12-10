@@ -20,7 +20,8 @@ their own notes). Ask where it is before the first write.
 
 ### 1. Assess tendencies (`assess`)
 
-Run the IPIP 50-item Big Five markers, which are in the public domain:
+Run the IPIP 50-item Big Five markers, which are in the public domain, with
+[scripts/big_five.py](scripts/big_five.py):
 
 ```bash
 python3 scripts/big_five.py questions          # show the 50 items and the 1-5 scale
@@ -99,7 +100,7 @@ evidence, and dated check-ins that show a behaviour changing.
 
 ## Checklist
 
-- [ ] Scores came from `scripts/big_five.py`, reported as raw and mean, no percentiles
+- [ ] Scores came from [scripts/big_five.py](scripts/big_five.py), reported as raw and mean, no percentiles
 - [ ] The target has 5–8 behaviours, each with a source or marked as a guess
 - [ ] At most three gaps, each written as situation → behaviour → evidence
 - [ ] The next check-in date is set

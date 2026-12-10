@@ -85,7 +85,7 @@ status, the reason it applies, evidence, evidence level, gap and confidence.
 
 ### 5. Summarise with the script
 
-Compute the numbers with the script; do not do the arithmetic
+Compute the numbers with [scripts/score.py](scripts/score.py); do not do the arithmetic
 by hand:
 
 ```bash
@@ -148,7 +148,7 @@ cases were run and differences recorded, and rubric versions are kept.
 - [ ] Scope, unit and risk are stated before any score
 - [ ] Every score has evidence and an evidence level
 - [ ] N/A has a positive reason; Unknown is not counted as 0 or 3
-- [ ] Numbers come from `scripts/score.py`, per facet
+- [ ] Numbers come from [scripts/score.py](scripts/score.py), per facet
 - [ ] High-risk unverified items are listed as blockers
 - [ ] In audit mode: stopped after the proposal, nothing changed
 
