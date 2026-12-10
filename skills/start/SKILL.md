@@ -41,6 +41,7 @@ do them in the order of the table.
 | Know who calls whom or who owns data across services | architecture-map |
 | Fix something broken, slow or wrong | debugging |
 | Ship a release, upgrade or migration | change-risk |
+| Run a command, data fix or restart on production | production-operations |
 | Review a plan or design before building | design-stress-review |
 | Review a diff or pull request | code-review |
 | Tell a frontend or API consumer what to change | api-handoff |
@@ -50,6 +51,7 @@ do them in the order of the table.
 | Install a package or add a dependency | supply-chain-audit |
 | Know what a vendor, API or library supports | vendor-doc-verify |
 | Plan career growth, a promotion or the next job | career-compass |
+| Respond to a correction, or a mistake that came back | learning-loop |
 | Improve the agent setup itself | agentic-rubric-audit, then the skill for the weakest dimension |
 
 No row fits: say so, do the task with step 4 only, and name the missing
@@ -80,6 +82,10 @@ the scope and what is already ruled out.
 
 Open with the goal from step 2. Name the skill you routed to and show that
 its checklist passed, or which item did not and why.
+
+If the user corrected you during the task, or no route fitted, log it with
+learning-loop before you finish. Repeats in that backlog are how this
+collection learns which skill or route is missing.
 
 ## Anti-patterns
 

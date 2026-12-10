@@ -39,7 +39,7 @@
 | [human-decision-points](skills/human-decision-points/SKILL.md) | 有些決定永遠屬於人；其餘的先找兩全其美的選項，再為代價評分，某個選項明顯領先就直接做。 |
 | [context-architecture](skills/context-architecture/SKILL.md) | 常駐載入的檔案只放索引，細節需要時才載入，大量閱讀交給 sub-agent，只回傳結論。 |
 | [token-economy](skills/token-economy/SKILL.md) | context 裡只放結論：先定位再讀、先過濾再印、大量輸出寫進檔案，濃縮交給腳本或 sub-agent。 |
-| [learning-loop](skills/learning-loop/SKILL.md) | 把每次被糾正記成資料，重犯的變成機制，擋不到任何事的規則就退場。 |
+| [learning-loop](skills/learning-loop/SKILL.md) | 把每次被糾正記成資料，重犯的變成機制，擋不到任何事的規則就退場。附改進清單腳本。 |
 
 ## Workflows：工作怎麼做
 
@@ -50,6 +50,7 @@
 | [code-review](skills/code-review/SKILL.md) | 寫 code 前審契約、交出去前自我審查、以 maintainer 身分審別人的 PR。每個問題都要講出輸入、時機、損害與出問題的那一行。 |
 | [debugging](skills/debugging/SKILL.md) | 沒有自己跑過、能證明結論的指令，就沒有結論；而且要針對使用者回報的那個症狀。 |
 | [change-risk](skills/change-risk/SKILL.md) | 依「實際在跑的版本」與「目標版本」的差異決定能不能上線，rollback 在部署前就寫好。 |
+| [production-operations](skills/production-operations/SKILL.md) | agent 只透過不能寫入的路徑讀資料；每個寫入都先寫明主機、預期影響、驗證方式與 rollback，再交給人執行。 |
 | [api-handoff](skills/api-handoff/SKILL.md) | 串接待辦＝正在跑的後端實際提供的，減去前端已經在用的；兩邊都要查，答案放在第一屏。 |
 | [architecture-map](skills/architecture-map/SKILL.md) | 兩個服務之間的關係，絕不只看一邊就下結論。 |
 | [work-status](skills/work-status/SKILL.md) | 把一件工作放在固定的某個階段，之前每個階段都附證據，並講清楚球在誰手上。 |

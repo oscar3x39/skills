@@ -31,7 +31,18 @@ correction is recorded.
 ### 2. Log the correction as a structured item
 
 Write each item through a script, not by hand, so ids are unique and fields
-are valid. Each item has:
+are valid. [scripts/backlog.py](scripts/backlog.py) does this with the standard
+library only (paths are relative to this skill's folder):
+
+```bash
+python3 scripts/backlog.py search unverified-claim   # check for a repeat first
+python3 scripts/backlog.py add --source "..." --problem "..." \
+  --category unverified-claim --severity high --candidate "..."
+python3 scripts/backlog.py update C-042 --status mechanized --mechanism "stop hook"
+python3 scripts/backlog.py list --stale 30            # step 6 review
+```
+
+Each item has:
 
 | Field | Example |
 |---|---|
@@ -45,7 +56,7 @@ are valid. Each item has:
 | candidate | Stop gate that fingerprints the tree at each test run |
 
 Before logging, search the backlog for the same category. If it is there, this
-is a repeat; link it.
+is a repeat; the script links it and says so.
 
 Detect corrections mechanically where you can: a hook that flags messages like
 "that's wrong" or "you forgot" and blocks once if the agent finishes without

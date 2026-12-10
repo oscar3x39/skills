@@ -30,6 +30,7 @@ learned before each new question.
 | Invented names, wrong facts, stale conclusions | verify-first, vendor-doc-verify |
 | "Fixed" or "done" without proof | verification-gates, debugging |
 | Releases that surprised someone | change-risk |
+| Risky commands or data fixes on production | production-operations |
 | The agent did something it should have asked about | permission-control, human-decision-points |
 | Too many questions, or decisions taken without asking | human-decision-points |
 | Long sessions, forgotten rules, large bills | context-architecture, token-economy |
@@ -43,8 +44,8 @@ learned before each new question.
 - **Only the gaps:** run agentic-rubric-audit on the current setup and take
   the skill for each dimension below 2 (the map is in FRAMEWORK.md).
 - **Whole set:** all of them.
-- If the agent can reach production, always include permission-control and
-  change-risk, whatever the choice.
+- If the agent can reach production, always include permission-control,
+  change-risk and production-operations, whatever the choice.
 
 ## 4. Draft the instructions section
 

@@ -46,7 +46,7 @@ Rules of thumb:
 
 | Rubric dimension | Framework skill (how the harness is built) | Workflow skills (how work is done) |
 |---|---|---|
-| Governance | [permission-control](skills/permission-control/SKILL.md) | [change-risk](skills/change-risk/SKILL.md), [supply-chain-audit](skills/supply-chain-audit/SKILL.md) |
+| Governance | [permission-control](skills/permission-control/SKILL.md) | [change-risk](skills/change-risk/SKILL.md), [production-operations](skills/production-operations/SKILL.md), [supply-chain-audit](skills/supply-chain-audit/SKILL.md) |
 | Isolation / Sandboxing | [permission-control](skills/permission-control/SKILL.md) | |
 | Verification | [verification-gates](skills/verification-gates/SKILL.md), [verify-first](skills/verify-first/SKILL.md) | [code-review](skills/code-review/SKILL.md), [vendor-doc-verify](skills/vendor-doc-verify/SKILL.md) |
 | Human-in-the-loop | [human-decision-points](skills/human-decision-points/SKILL.md) | [design-stress-review](skills/design-stress-review/SKILL.md) |

@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 — 2026-12-10
 
+- Add `production-operations`: reads through paths that cannot write; every production write carries Where, What, Expect, Verify and Rollback and is run by a person; data fixes are counted, backed up, dry-run and batched.
+- `learning-loop` ships `scripts/backlog.py`: add, search, list stale, update, stats and validate an improvement backlog; a repeat in the same category is flagged, and `mechanized` needs the mechanism named.
+- `start` routes production commands and corrections, and logs corrections and missing routes to the backlog, so the collection learns what it lacks.
+- CI: lint and tests on every push and pull request, Python 3.9 and 3.13.
 - `career-compass` and `agentic-rubric-audit` link their scripts, so the files open from GitHub.
 - README: new tagline (engineers who own production), and Who it is for / Who it is not for sections. Plugin and marketplace descriptions follow the tagline.
 
