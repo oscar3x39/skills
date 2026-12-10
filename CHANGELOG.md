@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add `evals/`: ten `claude plugin eval` cases, each run with and without the plugin. First results in `evals/RESULTS.md`: the targeted skill loaded in 5 of 30 runs, and the mean score gain was +0.07, so the suite does not yet show the plugin helps.
+
 ## 0.7.1 — 2026-12-10
 
 Fixes from an independent review.

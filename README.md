@@ -13,7 +13,8 @@ Each skill is one idea taken from the author's own daily agent setup; the repo
 holds the rules, not the evidence, so judge them on your own work. New ones are
 added as they prove themselves; old ones are revised or removed when they stop paying for
 their place. How they fit together is in [FRAMEWORK.md](FRAMEWORK.md); how
-they are written is in [STYLE.md](STYLE.md).
+they are written is in [STYLE.md](STYLE.md); how they score with and without
+the plugin is in [evals/RESULTS.md](evals/RESULTS.md).
 
 ## Who it is for
 
