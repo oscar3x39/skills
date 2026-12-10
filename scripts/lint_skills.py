@@ -37,6 +37,13 @@ def check_skill(skill_dir, denylist):
     fm = frontmatter(text)
     if fm is None:
         return [f"{name}: missing frontmatter"]
+    for line in re.match(r"^---\n(.*?)\n---\n", text, re.S).group(1).splitlines():
+        key, _, value = line.partition(":")
+        value = value.strip()
+        if not line.startswith(" ") and value[:1] not in ("'", '"', "[", "{", "|", ">") and (
+                ": " in value or " #" in value):
+            problems.append(f"{name}: frontmatter {key.strip()} has ': ' or ' #' unquoted; "
+                            "strict YAML parsers reject it. Quote the value or reword")
     if not NAME_RE.match(name) or len(name) > 64:
         problems.append(f"{name}: directory must be kebab-case, at most 64 chars (Agent Skills spec)")
     if fm.get("name") != name:

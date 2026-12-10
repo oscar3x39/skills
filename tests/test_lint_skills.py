@@ -42,6 +42,12 @@ class LintTest(unittest.TestCase):
         self.skill("practice-name", swapped)
         self.assertIn("out of order", self.lint()[1])
 
+    def test_unquoted_colon_in_frontmatter(self):
+        self.skill("practice-name", TEMPLATE.replace("description: ", "description: Rules: ", 1))
+        self.assertIn("unquoted", self.lint()[1])
+        self.skill("practice-name", TEMPLATE.replace("description: ", "description: Rules - ", 1))
+        self.assertEqual(self.lint(), (0, ""))
+
     def test_description_rules(self):
         self.skill("practice-name", TEMPLATE.replace("Use when", "For"))
         self.assertIn("lacks 'Use when'", self.lint()[1])
