@@ -2,11 +2,26 @@
 
 [English](README.md) | 繁體中文
 
-這是一份持續更新的工程原則、工作流程與職涯實踐，以 [Agent Skills](https://agentskills.io) 格式撰寫：每個 skill 都是一個純 Markdown 資料夾，任何支援 skills 的 AI agent 都能載入，人也能直接當成操作手冊來讀。內容從後端維運者的角度撰寫：例子用的是 service、migration、rollback，但方法適用於任何工程師。
+給要對線上負責的工程師的 [Agent Skills](https://agentskills.io)：讓 AI agent 先驗證再下結論、有風險先問人、每個改動都留好 rollback。內容包含工作流程、agent 環境設定框架與職涯實踐，從後端維運者的角度撰寫；任何支援 skills 的 agent 都能載入，人也能直接當成操作手冊來讀。
 
 每個 skill 都是一個在日常工作中經得起考驗的想法。新的想法證明有用就加進來；舊的不再值得占位置，就修改或移除。它們如何串在一起寫在 [FRAMEWORK.md](FRAMEWORK.md)，撰寫規範寫在 [STYLE.md](STYLE.md)。
 
 > skill 本文為英文。英文版 [README.md](README.md) 為準，本頁為對照翻譯。
+
+## 適合誰
+
+- 負責 release、事故、交接與 review 的資深工程師、tech lead 與 team lead，並開始讓 agent 參與這些工作。
+- 系統有正式資料、有下游使用者的後端與平台工程師。
+- 正在為團隊建立 AI 開發環境，希望一開始就有紀律的人。
+- 往 staff 邁進的工程師：這裡的取捨（用數字支撐判斷、跨 service 一致、規則會退場）正是那個層級的習慣。
+
+## 不適合誰
+
+- 個人 side project、純前端與原型開發：沒有正式環境、不需要 rollback，這些規則會顯得太慢。
+- 想讓 agent 寫更多、寫更快：這些 skill 是煞車，不是油門。
+- 剛入行的工程師：許多 skill 預設你經歷過事故或交接。
+
+只有一兩個 skill 適合你，就只拿那幾個，見[三種用法](#三種用法)。
 
 ## 從這裡開始
 

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `career-compass` and `agentic-rubric-audit` link their scripts, so the files open from GitHub.
+- README: new tagline (engineers who own production), and Who it is for / Who it is not for sections. Plugin and marketplace descriptions follow the tagline.
 
 ## 0.5.0 — 2026-12-10
 

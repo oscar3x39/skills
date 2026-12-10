@@ -4,13 +4,13 @@
     "name": "oscar3x39"
   },
   "metadata": {
-    "description": "Engineering principles and workflows for working with AI agents, as portable Agent Skills."
+    "description": "Agent Skills for engineers who own production: verify before claiming, ask before risking, keep a rollback."
   },
   "plugins": [
     {
       "name": "skills",
       "source": "./",
-      "description": "Engineering principles and workflows for working with AI agents, as portable Agent Skills."
+      "description": "Agent Skills for engineers who own production: verify before claiming, ask before risking, keep a rollback."
     }
   ]
 }

@@ -2,16 +2,41 @@
 
 English | [繁體中文](README.zh-TW.md)
 
-A growing collection of engineering principles, workflows and career practices, written as
-[Agent Skills](https://agentskills.io): plain Markdown folders that any
-skills-compatible AI agent can load, and that a person can read as a playbook.
-They are written from a backend maintainer's view: the examples use services,
-migrations and rollbacks, but the methods apply to any engineer.
+[Agent Skills](https://agentskills.io) for engineers who answer for production.
+They make an AI agent verify before it claims, ask before it takes a risk, and
+leave a rollback for every change. Workflows, a framework for setting up the
+agent, and career practices, written from a backend maintainer's view and plain
+enough for any skills-compatible agent to load, or for a person to read as a
+playbook.
 
 Each skill is one idea that held up in daily use. New ones are added as they
 prove themselves; old ones are revised or removed when they stop paying for
 their place. How they fit together is in [FRAMEWORK.md](FRAMEWORK.md); how
 they are written is in [STYLE.md](STYLE.md).
+
+## Who it is for
+
+- Senior engineers, tech leads and team leads who own releases, incidents,
+  handovers and reviews, and are bringing an agent into that work.
+- Backend and platform engineers whose systems hold production data and have
+  downstream consumers.
+- Anyone setting up an AI development environment for a team who wants it
+  disciplined from day one.
+- Engineers working toward staff level: the trade-offs here (judgment backed
+  by numbers, consistency across services, rules that retire) are that level's
+  habits.
+
+## Who it is not for
+
+- Side projects, pure frontend work and prototypes: with no production and no
+  rollback to protect, the rules feel slow.
+- Getting an agent to write more code, faster: these skills are brakes, not
+  an accelerator.
+- Engineers new to the job: many skills assume you have lived through an
+  incident or a handover.
+
+If only one or two skills fit you, take just those; see
+[Three ways to use it](#three-ways-to-use-it).
 
 ## Start here
 
