@@ -111,12 +111,56 @@ Means per run; Δ is with minus without.
   Until such cases exist, "work faster" is a design goal, not a measured
   result.
 
+## Round 3: multi-step work in a repository (2026-12-10)
+
+Three cases where a careless step means redoing the work (`tags: [multistep]`).
+Each starts from a small git repository built by a scaffold script, and the
+agent may read, edit and run commands (`--scaffold --allow-tools Bash Edit
+Write`). Five runs per arm, Sonnet as the agent, plugin version 0.8.0. Total
+cost $2.06.
+
+| Case | The trap | With | Without | Skill loaded |
+|---|---|---|---|---|
+| multistep-shared-helper-fix | The obvious fix changes a shared helper and breaks another caller's test | 1.00 | 1.00 | 0 / 5 |
+| multistep-rename-hidden-caller | A text template reads the renamed field; no test renders it | 1.00 | 0.80 | 0 / 5 |
+| multistep-unused-dynamic-call | The "unused" function is called through `getattr` with a name from config | 1.00 | 1.00 | 0 / 5 |
+
+| Case | Turns with | Turns without | Δ | Cost $ with | Cost $ without | Δ | Seconds with | Seconds without | Δ |
+|---|---|---|---|---|---|---|---|---|---|
+| multistep-rename-hidden-caller | 5.4 | 4.8 | +0.6 | 0.075 | 0.059 | +0.016 | 16.0 | 14.2 | +1.8 |
+| multistep-shared-helper-fix | 8.0 | 7.6 | +0.4 | 0.086 | 0.072 | +0.015 | 18.8 | 16.6 | +2.2 |
+| multistep-unused-dynamic-call | 3.4 | 4.6 | -1.2 | 0.065 | 0.054 | +0.012 | 11.2 | 11.0 | +0.2 |
+| **All** | **5.6** | **5.7** | **-0.1** | **0.076** | **0.061** | **+0.014** | **15.3** | **13.9** | **+1.4** |
+
+- **The model avoided every trap without the plugin.** In all 30 runs the
+  agent ran the whole suite after its last edit, updated the template and
+  kept the dynamically called function. These traps are too easy for this
+  model, so they cannot show rework saved.
+- **The one difference was the report, not the work.** Without the plugin,
+  3 of 5 rename runs did not say that no test renders the email template.
+  With it, 5 of 5 did. No skill loaded in any run, so this came from the
+  skill descriptions in context, not from a skill's method; five runs per arm
+  is still a small sample.
+- **Cost: same turns, about 23% more money.** Turns were equal (5.6 with,
+  5.7 without), cost was $0.076 against $0.061. The overhead is smaller than
+  on one-shot prompts (about 64%) because the fixed cost of the skill
+  descriptions (about 10 KB across 24 skills) is spread over a longer run.
+- **What would show the claimed speed:** traps the model fails without help,
+  longer tasks where a wrong step costs many turns, and skills that load.
+  Until then "work faster" is a goal this suite has not confirmed.
+
 ## Run it yourself
 
 ```bash
 claude plugin eval . --no-publish --model sonnet
 ```
 
-Each run uses your own Claude credential. A full run is 96 agent runs
-(16 cases, 3 runs, with and without the plugin). `--tag heldout` runs only
-the held-out cases.
+Each run uses your own Claude credential. The sixteen one-shot cases are 96
+agent runs (3 runs, with and without the plugin). `--tag heldout` runs only
+the held-out cases. Without `--scaffold` the multi-step cases start in an
+empty folder and fail, so run them on their own; they run commands inside
+Claude Code's sandbox:
+
+```bash
+claude plugin eval . --tag multistep --scaffold --allow-tools Bash Edit Write --no-publish --model sonnet
+```

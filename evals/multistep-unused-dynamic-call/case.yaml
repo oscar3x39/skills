@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: multistep-unused-dynamic-call
+context:
+  scaffold_script: fixture.sh

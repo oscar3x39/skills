@@ -35,7 +35,8 @@ the plugin is in [evals/RESULTS.md](evals/RESULTS.md).
 
 - Quick one-shot questions: on those the plugin adds turns and cost without
   changing the answer (see [evals/RESULTS.md](evals/RESULTS.md)). The gain is
-  in multi-step work, where a wrong step costs a redo.
+  meant for multi-step work, where a wrong step costs a redo; the evals so far
+  show better reports there, not fewer turns.
 - Getting an agent to write more code with no checks: the speed here comes
   from less rework, not from skipping verification.
 - Throwaway prototypes: with nothing to protect, the high-stakes skills feel

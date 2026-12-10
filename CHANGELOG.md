@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add three multi-step eval cases (`tags: [multistep]`) that build a small repository with a trap: a shared helper, a field read by a text template, a function called through `getattr`. Round 3 results in `evals/RESULTS.md`: the model avoided every trap with and without the plugin; the plugin improved the final report on one case and cost about 23% more for the same number of turns.
+
 ## 0.8.0 — 2026-12-10
 
 New tagline: Agent Skills that make fewer mistakes, work faster and keep evolving.
