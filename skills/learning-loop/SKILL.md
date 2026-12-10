@@ -1,6 +1,6 @@
 ---
 name: learning-loop
-description: Turn corrections of a coding agent into tracked, tested improvements instead of more rules: log each one as a structured backlog item, make repeats into mechanisms, roll new gates out in shadow mode, and retire rules that never fire. Use when a human corrects the agent, when the same mistake comes back, when adding or changing a rule, hook or skill, or when the instructions file keeps growing and nobody knows which rules still matter.
+description: Turn corrections of a coding agent into tracked, tested improvements instead of more rules - log each one as a structured backlog item, make repeats into mechanisms, roll new gates out in shadow mode, and retire rules that never fire. Use when a human corrects the agent, when the same mistake comes back, when adding or changing a rule, hook or skill, or when the instructions file keeps growing and nobody knows which rules still matter.
 ---
 
 # Learning loop

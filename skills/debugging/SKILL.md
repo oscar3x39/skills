@@ -1,6 +1,6 @@
 ---
 name: debugging
-description: Investigate a bug, data anomaly or production incident from the reported symptom to a root cause backed by a command and its output. Use when something is broken, slow or wrong; when logs or failed jobs need reading; when a call or event chain must be traced across services; when a machine runs out of CPU, memory or disk; or when "everything is configured correctly but nothing happened".
+description: Find the root cause of a bug, data anomaly or production incident, backed by a command and its output. Use when something is broken, slow or wrong; when someone draws a conclusion from one log search or one check and asks you to confirm it or close the ticket; when logs or failed jobs need reading; when a call or event chain must be traced across services; when a machine runs out of CPU, memory or disk; or when "everything is configured correctly but nothing happened".
 ---
 
 # Debugging

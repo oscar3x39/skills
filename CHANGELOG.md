@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Add `evals/`: ten `claude plugin eval` cases, each run with and without the plugin. First results in `evals/RESULTS.md`: the targeted skill loaded in 5 of 30 runs, and the mean score gain was +0.07, so the suite does not yet show the plugin helps.
+- Add `evals/`: sixteen `claude plugin eval` cases, each run with and without the plugin; six are held out to check that description changes generalize. Results in `evals/RESULTS.md`.
+- Rewrite the descriptions of verify-first, debugging, production-operations, code-review, human-decision-points and verification-gates around the situations users describe. In evals the targeted skill loaded in 20 of 30 runs (was 5) on the original cases and 4 of 18 (was 1) on held-out cases.
 
 ## 0.7.1 — 2026-12-10
 

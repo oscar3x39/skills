@@ -1,6 +1,6 @@
 ---
 name: verify-first
-description: Verify before you answer, and say what is missing instead of guessing. Use when giving a command, query or code that names tables, fields, functions or flags; before claiming how a system behaves, that something does not exist, or that a past conclusion still holds; when diagnosing a bug; or before calling a bug fix tested.
+description: Verify before you answer, and say what is missing instead of guessing. Use when asked for an exact command, query or code that names tables, fields, services, keys or flags, above all one to paste into production; when asked to confirm a conclusion, a number or a cause before it goes into a report, ticket or PR; before claiming how a system behaves, that something does not exist, or that a past conclusion still holds; or before calling a bug fixed.
 ---
 
 # Verify first

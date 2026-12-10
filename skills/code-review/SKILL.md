@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review a change at the three points where review pays - the contract before code is written, your own diff before you hand it over, and someone else's pull request as the maintainer, including sets of pull requests across repos. Use when asked to review a PR or a spec, before pushing or opening your own PR, when a request or response adds, renames or removes fields, or when you must decide whether a cross-repo change can merge and in what order it deploys.
+description: Review a change at the three points where review pays - the contract before code is written, your own diff before you hand it over, and someone else's pull request as the maintainer, including sets of pull requests across repos. Use when asked to review a PR, a diff or code pasted into the chat, or a spec; before pushing or opening your own PR; when a request or response adds, renames or removes fields; or when you must decide whether a cross-repo change can merge and in what order it deploys.
 argument-hint: "[contract | self | pr] <target>"
 ---
 

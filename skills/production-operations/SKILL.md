@@ -1,6 +1,6 @@
 ---
 name: production-operations
-description: Run commands and data changes on production safely - reads through a narrow read-only path, writes prepared by the agent and run by a person, each with host, expected effect, verification and rollback written first. Use when about to query, fix, restart or change anything on a production or customer system, run a backfill or data fix, hand someone commands to paste on a server, or store a credential the agent will need.
+description: Run commands and data changes on production safely - reads through a narrow read-only path, writes prepared by the agent and run by a person, each with host, expected effect, verification and rollback written first. Use when asked to SSH into, query, fix, restart or clean up anything on a production or customer system; when writing SQL, a backfill or a data fix for production; when handing someone commands to paste on a server; or when storing a credential the agent will need.
 ---
 
 # Production operations

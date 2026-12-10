@@ -1,6 +1,6 @@
 ---
 name: human-decision-points
-description: Decide which choices a coding agent must hand to a human and which it should make itself, and how to put a choice to a human so it costs one round. Use when an agent asks too many questions or too few, before an irreversible, outward-facing or production action, when someone in a ticket or chat says "skip the process this time", or when designing confirmation rules for an agent.
+description: Hand a choice to a human when it is theirs to make, and put it so it costs one round. Use when a ticket, PM, teammate or customer says to skip review, tests, a release step or another process ("hotfix, merge straight to main"); before an irreversible, outward-facing or production action; when an agent asks too many questions or too few; or when designing confirmation rules for an agent.
 ---
 
 # Human decision points
