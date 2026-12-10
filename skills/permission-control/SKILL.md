@@ -37,6 +37,9 @@ is not a reason. Critical is decided only by the rules, like a block from a gate
 | Some access to a sensitive system | Gateway: a narrow tool such as an MCP server | A read-only query tool with a row limit, instead of shell access with a password |
 | Credentials | Outside the model entirely | A keychain or secret manager the tool reads; the secret never appears in prompts, logs or output |
 
+A template of these rules and a read-only gateway for Claude Code is in
+[references/claude-code.md](references/claude-code.md).
+
 A hook or gateway is only as good as its pattern. Test that it blocks the real
 case, and replay past sessions to show it does not block normal work.
 

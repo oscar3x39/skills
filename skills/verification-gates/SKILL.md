@@ -109,6 +109,12 @@ At stop time, a gate compares the working tree with the last passing test run.
    without evidence" warning. A gate that can never be satisfied must not
    trap the session.
 
+[scripts/stop_gate.py](scripts/stop_gate.py) does both halves: `run --
+<test command>` records the run with a tree fingerprint, and `check` is the
+stop hook. It ignores docs and notes, and lets the second stop in a row
+through with a logged warning instead of running a verify command. Wiring for
+Claude Code is in [references/claude-code.md](references/claude-code.md).
+
 ## Enforcement
 
 | Rule | Layer | Why there |

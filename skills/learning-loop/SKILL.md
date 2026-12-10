@@ -61,7 +61,9 @@ is a repeat; the script links it and says so.
 Detect corrections mechanically where you can: a hook that flags messages like
 "that's wrong" or "you forgot" and blocks once if the agent finishes without
 logging or dismissing it. Store the dismissals too, so the detector's false
-positive rate can be measured.
+positive rate can be measured. [scripts/correction_hook.py](scripts/correction_hook.py)
+does this; wiring for Claude Code is in
+[references/claude-code.md](references/claude-code.md).
 
 ### 3. Make a repeat into a mechanism
 
