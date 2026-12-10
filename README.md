@@ -5,11 +5,25 @@ English | [繁體中文](README.zh-TW.md)
 A growing collection of engineering principles, workflows and career practices, written as
 [Agent Skills](https://agentskills.io): plain Markdown folders that any
 skills-compatible AI agent can load, and that a person can read as a playbook.
+They are written from a backend maintainer's view: the examples use services,
+migrations and rollbacks, but the methods apply to any engineer.
 
 Each skill is one idea that held up in daily use. New ones are added as they
 prove themselves; old ones are revised or removed when they stop paying for
 their place. How they fit together is in [FRAMEWORK.md](FRAMEWORK.md); how
 they are written is in [STYLE.md](STYLE.md).
+
+## Start here
+
+[start](skills/start/SKILL.md) is the single entry point. It restates the goal,
+sorts the task into one kind and loads the skill for that kind, with the rules
+that hold for every task: verify first, production impact and rollback, human
+decisions, evidence for done. In Claude Code run `/skills:start <task>`; with
+other agents, load `skills/start/` together with the skills it routes to.
+Sub-agents read its [worker.md](skills/start/worker.md). On first use in a
+project it [sets up](skills/start/references/setup.md): it reads what you have,
+asks up to five questions, picks the skills that fit and, after you approve the
+draft, writes a short index section into `CLAUDE.md` or `AGENTS.md`.
 
 ## Framework: how the agent setup is built
 
@@ -48,6 +62,19 @@ dimension.
 | Skill | The idea |
 |---|---|
 | [career-compass](skills/career-compass/SKILL.md) | Traits explain why a gap is hard; behaviours close it; evidence shows it closed. Public-domain Big Five test (IPIP-50), a sourced target for the next job or promotion, at most three gaps, regular check-ins. |
+
+## Three ways to use it
+
+1. **Pick.** Copy only the folders you need. Each skill stands alone; if you
+   copy `start`, it tells you when it routes to a skill you did not copy.
+2. **Fill your gaps.** Already have your own rules? Score your setup with
+   [agentic-rubric-audit](skills/agentic-rubric-audit/SKILL.md) and take only
+   the skill for your weakest dimension (the map is in
+   [FRAMEWORK.md](FRAMEWORK.md)). Or read a skill's Checklist against your own
+   rules and copy only the items you lack.
+3. **Use the whole set.** Install the Claude Code plugin below and begin each
+   task with `/skills:start`. The plugin installs every skill together; to
+   pick, copy folders instead.
 
 ## Use
 

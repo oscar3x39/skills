@@ -2,11 +2,15 @@
 
 [English](README.md) | 繁體中文
 
-這是一份持續更新的工程原則、工作流程與職涯實踐，以 [Agent Skills](https://agentskills.io) 格式撰寫：每個 skill 都是一個純 Markdown 資料夾，任何支援 skills 的 AI agent 都能載入，人也能直接當成操作手冊來讀。
+這是一份持續更新的工程原則、工作流程與職涯實踐，以 [Agent Skills](https://agentskills.io) 格式撰寫：每個 skill 都是一個純 Markdown 資料夾，任何支援 skills 的 AI agent 都能載入，人也能直接當成操作手冊來讀。內容從後端維運者的角度撰寫：例子用的是 service、migration、rollback，但方法適用於任何工程師。
 
 每個 skill 都是一個在日常工作中經得起考驗的想法。新的想法證明有用就加進來；舊的不再值得占位置，就修改或移除。它們如何串在一起寫在 [FRAMEWORK.md](FRAMEWORK.md)，撰寫規範寫在 [STYLE.md](STYLE.md)。
 
 > skill 本文為英文。英文版 [README.md](README.md) 為準，本頁為對照翻譯。
+
+## 從這裡開始
+
+[start](skills/start/SKILL.md) 是唯一入口：先重述目標，把任務歸到一類，再載入那一類的 skill，並套用每個任務都要守的規則：先驗證、說明對線上的影響與 rollback、該由人決定的交給人、完成要有證據。在 Claude Code 執行 `/skills:start <任務>`；其他 agent 則把 `skills/start/` 和它會導向的 skills 一起載入。sub-agent 讀它的 [worker.md](skills/start/worker.md)。在專案裡第一次使用時，它會先做[導覽](skills/start/references/setup.md)：讀你現有的設定，最多問五個問題，挑出適合的 skills，經你同意草稿後，在 `CLAUDE.md` 或 `AGENTS.md` 寫入一段簡短的索引。
 
 ## Framework：agent 環境怎麼搭
 
@@ -44,6 +48,12 @@
 | Skill | 核心想法 |
 |---|---|
 | [career-compass](skills/career-compass/SKILL.md) | 特質說明為什麼某個落差難補；行為才能補上；證據證明補上了。使用公共領域的五大人格測驗（IPIP-50）、有出處的目標職位（下一份工作或內部升遷）、最多三個落差，並定期檢查。 |
+
+## 三種用法
+
+1. **挑著用。** 只複製你需要的資料夾。每個 skill 都能單獨使用；如果你也複製了 `start`，它導向你沒複製的 skill 時會告訴你。
+2. **補自己的弱點。** 已經有自己的一套規則？先用 [agentic-rubric-audit](skills/agentic-rubric-audit/SKILL.md) 為你的環境評分，只拿最弱那個維度對應的 skill（對照表在 [FRAMEWORK.md](FRAMEWORK.md)）。或者拿 skill 的 Checklist 對照你現有的規則，只補你缺的項目。
+3. **整套使用。** 安裝下方的 Claude Code plugin，每個任務從 `/skills:start` 開始。plugin 會一次安裝全部 skill；想挑著用，請改用複製資料夾的方式。
 
 ## 使用方式
 

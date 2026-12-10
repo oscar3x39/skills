@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 — 2026-12-10
+
+- Add `start`: a single entry point, called by hand (`/skills:start`), that restates the goal, routes the task to one skill and applies the rules every task shares; `worker.md` carries those rules to sub-agents. On first use in a project it runs `references/setup.md`: reads the existing setup, asks up to five questions, picks skills and, after approval, writes an index section into `CLAUDE.md` or `AGENTS.md`.
+- README: a Three ways to use it section (pick, fill your gaps, whole set), a Start here section, and a note that the skills are written from a backend maintainer's view.
+
 ## 0.4.0 — 2026-12-10
 
 - Add `token-economy`: narrow reads, logs out of the context, fixed tools with capped output, sub-agents for condensing.
