@@ -31,7 +31,8 @@ description: <What it does, in one sentence.> Use when <situations, in the words
 ---
 ```
 
-- `description` is at most 600 characters and contains "Use when" (or a
+- `description` is at most 300 characters, all of them together at most 6500,
+  and contains "Use when" (or a
   separate `when_to_use` field). It decides when the skill loads, so it names
   situations, not qualities.
 - Add `disable-model-invocation: true` only for heavy, on-demand skills that

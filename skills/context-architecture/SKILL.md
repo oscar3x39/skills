@@ -1,6 +1,6 @@
 ---
 name: context-architecture
-description: Decide what an agent loads always, what it loads on demand, and what it hands to sub-agents, so the main context stays small and focused on decisions. Use when an instructions file keeps growing, when deciding between a rule, a skill or a reference file, when a session reads many files itself, when writing a brief for a sub-agent, or when a long session gets slow, costly or loses track of the task.
+description: Decide what an agent loads always, on demand, or hands to sub-agents. Use when an instructions file keeps growing, choosing rule vs skill vs reference, writing a sub-agent brief, or a long session gets slow, costly or loses track.
 ---
 
 # Context architecture

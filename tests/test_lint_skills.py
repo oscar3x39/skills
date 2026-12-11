@@ -51,8 +51,14 @@ class LintTest(unittest.TestCase):
     def test_description_rules(self):
         self.skill("practice-name", TEMPLATE.replace("Use when", "For"))
         self.assertIn("lacks 'Use when'", self.lint()[1])
-        self.skill("practice-name", TEMPLATE.replace("One sentence", "x" * 700))
-        self.assertIn("chars (max 600)", self.lint()[1])
+        self.skill("practice-name", TEMPLATE.replace("One sentence", "x" * 400))
+        self.assertIn("chars (max 300)", self.lint()[1])
+
+    def test_description_total(self):
+        for i in range(30):
+            name = f"practice-{chr(97 + i % 26)}{i}"
+            self.skill(name, TEMPLATE.replace("practice-name", name).replace("One sentence", "x" * 200))
+        self.assertIn("descriptions total", self.lint()[1])
 
     def test_broken_reference_link(self):
         self.skill("practice-name", TEMPLATE.replace("references/detail.md)", "references/gone.md)"))

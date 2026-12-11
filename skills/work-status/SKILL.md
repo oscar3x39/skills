@@ -1,6 +1,6 @@
 ---
 name: work-status
-description: Report where a work item stands, what it is blocked on and who has the ball, by walking fixed stages from request to confirmation and marking each with evidence. Use when asked "where is this ticket now", "is it live yet", "what are we waiting for", "did they answer", "can we close this", or before writing a status update on a ticket, pull request or release.
+description: Report where a work item stands, what blocks it and who has the ball, with evidence per stage. Use when asked "where is this ticket now", "is it live yet", "what are we waiting for", "can we close this", or before a status update.
 ---
 
 # Work status

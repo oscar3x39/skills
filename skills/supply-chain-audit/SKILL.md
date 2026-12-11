@@ -1,6 +1,6 @@
 ---
 name: supply-chain-audit
-description: Check a package before it is installed or added as a dependency, by publisher, source repo, downloads and age, name, install scripts and release date, and audit what is already installed. Use when about to run a global install (npm -g, pipx, pip, go install, cargo install, a brew tap), add a dependency to a manifest, install an MCP server or plugin, paste a curl-to-shell installer, or when asked "what do I have installed" or "is this package safe".
+description: Check a package before installing it and audit what is installed. Use when about to run a global install (npm -g, pipx, pip, go install, cargo install, brew tap), adding a dependency, installing an MCP server or plugin, a curl-to-shell installer, or "is this package safe".
 ---
 
 # Supply chain audit

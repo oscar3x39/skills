@@ -1,6 +1,6 @@
 ---
 name: verification-gates
-description: Decide what evidence must exist before work is called done or a bug fixed, scaled to the risk of the change, and which gates check it mechanically. Use when asked to write a PR description, release note or status update that says something is fixed or done; when the only evidence is one local run; when setting up "done" criteria or stop hooks for a coding agent; when "all tests pass" was not true or tests were loosened to go green; or when deciding who verifies a risky change.
+description: Decide what evidence must exist before work is called done, scaled to risk. Use when writing a PR description, release note or status that says fixed or done; when the only evidence is one local run; setting "done" criteria or stop hooks; or tests were loosened to pass.
 ---
 
 # Verification gates

@@ -1,6 +1,6 @@
 ---
 name: token-economy
-description: Spend fewer tokens per task without losing accuracy - read narrowly with fixed tools, keep logs and large outputs out of the context, turn repeated lookups into scripts that return only what matters, and let sub-agents condense wide searches. Use when a session feels slow or expensive, a command prints a wall of output, logs or test runs flood the context, or the agent keeps re-reading the same files.
+description: Spend fewer tokens per task without losing accuracy. Use when a session feels slow or expensive, a command prints a wall of output, logs or tests flood the context, or the agent keeps re-reading the same files.
 ---
 
 # Token economy

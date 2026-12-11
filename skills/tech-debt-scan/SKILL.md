@@ -1,6 +1,6 @@
 ---
 name: tech-debt-scan
-description: Scan one or more repos for technical debt by category, back every finding with file and line, rank by risk times change frequency, and propose small backward-compatible refactors instead of rewrites. Use when asked to assess code health, find tech debt, plan a refactor or cleanup, judge a legacy or inherited codebase, or decide what to fix before the next release.
+description: Find technical debt with file and line evidence, ranked by risk times change frequency, with small refactors. Use when asked to assess code health, find tech debt, plan a cleanup, judge an inherited codebase, or pick what to fix before a release.
 ---
 
 # Tech debt scan

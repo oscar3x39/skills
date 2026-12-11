@@ -1,6 +1,6 @@
 ---
 name: human-decision-points
-description: Hand a choice to a human when it is theirs to make, and put it so it costs one round. Use when a ticket, PM, teammate or customer says to skip review, tests, a release step or another process ("hotfix, merge straight to main"); before an irreversible, outward-facing or production action; when an agent asks too many questions or too few; or when designing confirmation rules for an agent.
+description: Hand a choice to a human when it is theirs, in one round. Use when a ticket, PM or teammate says to skip review, tests or a release step ("hotfix, merge straight to main"); before an irreversible, outward-facing or production action; or when an agent asks too much or too little.
 ---
 
 # Human decision points

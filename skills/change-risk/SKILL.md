@@ -1,6 +1,6 @@
 ---
 name: change-risk
-description: Assess a release or upgrade before it ships - diff what runs now against the target (schema migrations, data scripts, dependencies, config and environment keys, feature flags), classify each change, decide go or no-go on written criteria, and write the rollback path, deploy order and post-deploy checks before the window opens. Use when planning an upgrade, cutting a release, asking "what changes if we move to version X", "can we skip this ticket", or switching a provider or config that may need a newer version.
+description: Assess a release or upgrade before it ships, with go/no-go criteria, rollback and deploy order. Use when planning an upgrade or release, asking "what changes if we move to version X" or "can we skip this ticket", or switching a provider or config.
 argument-hint: "<current version> <target version>"
 ---
 

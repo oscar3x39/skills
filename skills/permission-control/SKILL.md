@@ -1,6 +1,6 @@
 ---
 name: permission-control
-description: Design what a coding agent may do on its own, what needs a human, and what it can never do — using risk tiers, allow/ask/deny rules, hooks, sandboxes and narrow gateways such as MCP servers. Use when setting up or reviewing an agent's permissions, giving it access to a database, server, cloud account or credentials, or after it did something it should not have.
+description: Design what an agent may do alone, with a human, or never, using tiers, allow/ask/deny rules, hooks and sandboxes. Use when setting up agent permissions, granting access to a database, server, cloud account or credentials, or after it overstepped.
 ---
 
 # Permission control

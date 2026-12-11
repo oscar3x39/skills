@@ -1,6 +1,6 @@
 ---
 name: handover-runbook
-description: Write SOPs, runbooks, on-call guides and handover documents that someone else can follow without you - purpose, prerequisites, tested copy-pasteable commands labelled with where they run, expected output, verification, rollback and escalation. Use when writing or reviewing a runbook, deployment handover, on-call page or SOP, or when giving someone commands to run on a server.
+description: Write SOPs, runbooks and handovers others can follow without you, with tested commands, verification and rollback. Use when writing or reviewing a runbook, deployment handover, on-call page or SOP, or giving someone commands to run on a server.
 ---
 
 # Handover runbook

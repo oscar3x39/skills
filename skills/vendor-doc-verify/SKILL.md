@@ -1,6 +1,6 @@
 ---
 name: vendor-doc-verify
-description: Answer questions about what a vendor, API or library supports from primary sources, quoted with URL and version, keeping conditions attached and separating what is stated from what is inferred or not found. Use when asked "does X support Y", "what is the limit", "how is this field filled", "is this parameter required", or before writing a vendor capability into a ticket, spec or handover.
+description: Answer what a vendor, API or library supports from quoted primary sources. Use when asked "does X support Y", "what is the limit", "how is this field filled", "is this parameter required", or before writing a vendor capability into a ticket or spec.
 ---
 
 # Vendor doc verify

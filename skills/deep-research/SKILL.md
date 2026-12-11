@@ -1,6 +1,6 @@
 ---
 name: deep-research
-description: Research a question across many sources and write a cited report, where every claim carries its source and a confidence label, conflicts are shown rather than averaged, and indirect evidence is never stated as fact. Use when asked to research, compare options, survey a market or field, evaluate a company, tool or vendor, review what is known about a topic, or "find out everything about X" before a decision.
+description: Research across many sources into a cited report with confidence labels and conflicts shown. Use when asked to research, compare options, survey a field, evaluate a company, tool or vendor, or "find out everything about X" before a decision.
 argument-hint: "<question>"
 ---
 

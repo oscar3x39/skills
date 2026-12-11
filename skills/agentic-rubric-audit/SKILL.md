@@ -1,6 +1,6 @@
 ---
 name: agentic-rubric-audit
-description: Assess an agentic system, workflow or engineer against an evidence-based rubric (11 system dimensions, 5 personal dimensions, 0-3 with Unknown and N/A), or audit an existing scoring rubric for complexity bias, double counting and inflated scores. Read-only unless the user approves a specific change.
+description: Score an agentic system, workflow or engineer against an evidence-based rubric, or audit a scoring rubric for bias and inflation. Use when asked to rate, assess or audit an agent setup or a rubric.
 when_to_use: The user asks to score, review or calibrate an AI agent setup, a multi-agent workflow, a coding-agent harness, or an evaluation rubric for one; or asks whether their agent architecture is over- or under-engineered.
 argument-hint: "[assess|audit|apply] [target]"
 disable-model-invocation: true

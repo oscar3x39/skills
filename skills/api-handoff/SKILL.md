@@ -1,6 +1,6 @@
 ---
 name: api-handoff
-description: Write the document a frontend or API consumer needs to integrate a backend change - an API spec or an integration to-do list - built from what the deployed backend actually serves minus what the consumer already uses. Use when the backend changed an API, added fields, error codes or permissions, and someone else must wire it up; or when asked "what does the frontend still need to do".
+description: Write the API spec or integration to-do list a frontend or consumer needs after a backend change. Use when an API, field, error code or permission changed and someone else must wire it up, or "what does the frontend still need to do".
 ---
 
 # API handoff

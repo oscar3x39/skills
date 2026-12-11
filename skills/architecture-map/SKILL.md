@@ -1,6 +1,6 @@
 ---
 name: architecture-map
-description: Answer "who calls whom", "who owns this data" and "which service is responsible" from evidence - routes, HTTP clients, event publishers and consumers, database connections - and keep a living map and a cross-service glossary. Use when tracing a request across services, deciding where a feature or fix belongs, finding every consumer of an endpoint or event, or when the same concept has different names (or the same name means different things) in different services.
+description: Map who calls whom and who owns which data, from routes, clients, events and DB connections. Use when tracing a request across services, deciding where a fix belongs, finding every consumer of an endpoint or event, or names differ between services.
 ---
 
 # Architecture map

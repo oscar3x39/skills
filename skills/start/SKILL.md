@@ -1,6 +1,6 @@
 ---
 name: start
-description: Single entry point for engineering work with a maintainer's view - restate the goal, classify the task, and load the one skill that fits it, with production safety, verification and rollback applied throughout. On first use in a project it interviews the user, picks the skills that fit and writes the agent instructions file. Use when starting a task, setting up a project, when unsure which skill applies, or via /skills:start.
+description: "Entry point: restate the goal, classify the task and load the one skill that fits; on first use, set up the project's agent instructions. Use when starting a task or project, unsure which skill applies, or via /skills:start."
 disable-model-invocation: true
 argument-hint: "<task in your own words>"
 ---

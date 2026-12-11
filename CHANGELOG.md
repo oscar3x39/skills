@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Shorten all 24 skill descriptions from 10,233 to 5,851 characters. Round 4 in `evals/RESULTS.md`: the plugin's extra cost per run fell from 64% to 42% on one-shot prompts and from 23% to 15% on multi-step work; the skill loaded in 1 of 18 held-out runs, down from 4. The lint now caps a description at 300 characters and all of them at 6,500.
 - Add three multi-step eval cases (`tags: [multistep]`) that build a small repository with a trap: a shared helper, a field read by a text template, a function called through `getattr`. Round 3 results in `evals/RESULTS.md`: the model avoided every trap with and without the plugin; the plugin improved the final report on one case and cost about 23% more for the same number of turns.
 
 ## 0.8.0 — 2026-12-10

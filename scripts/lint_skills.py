@@ -10,7 +10,9 @@ import sys
 
 REQUIRED = ["Method", "Anti-patterns", "Rubric link", "Checklist"]
 MAX_LINES = 200
-MAX_DESCRIPTION = 600
+MAX_DESCRIPTION = 300
+# Every description is in context on every turn; the total is a fixed cost per run.
+MAX_TOTAL_DESCRIPTION = 6500
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 
@@ -105,6 +107,13 @@ def main(argv):
     names = sorted(d for d in os.listdir(skills) if os.path.isdir(os.path.join(skills, d)))
     for d in names:
         problems += check_skill(os.path.join(skills, d), denylist)
+    total = 0
+    for d in names:
+        path = os.path.join(skills, d, "SKILL.md")
+        if os.path.isfile(path):
+            total += len((frontmatter(open(path, encoding="utf-8").read()) or {}).get("description", ""))
+    if total > MAX_TOTAL_DESCRIPTION:
+        problems.append(f"all skills: descriptions total {total} chars (max {MAX_TOTAL_DESCRIPTION})")
     for p in problems:
         print(p)
     print(f"{len(names)} skills checked, {len(problems)} problems"

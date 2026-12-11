@@ -1,6 +1,6 @@
 ---
 name: career-compass
-description: Career planning loop - take a public-domain Big Five test (IPIP-50), set a target (next job or internal promotion), find the gaps between today's behaviour and the target, plan adjustments and check in on them. Use when someone asks about their personality profile, career direction, preparing for a promotion or a new role, or wants regular reminders on what to work on.
+description: Career planning loop with a Big Five test, a target role, gaps and check-ins. Use when someone asks about their personality profile, career direction, a promotion or new role, or reminders on what to work on.
 argument-hint: "[assess|target|gap|check-in]"
 ---
 

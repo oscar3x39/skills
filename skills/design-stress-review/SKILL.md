@@ -1,6 +1,6 @@
 ---
 name: design-stress-review
-description: Stress-test a plan or design before anything is built, one question at a time, through lenses such as production safety, product fit, architecture, API contracts, technical debt and maintainability. A plan mode lists every step and open decision first, settles them one by one, then runs to the end. Use when someone shares a design or plan for review, asks "poke holes in this", "is this safe to ship", or is about to start non-trivial work with several open decisions.
+description: Stress-test a plan or design one question at a time before it is built. Use when someone shares a design or plan for review, asks "poke holes in this" or "is this safe to ship", or starts non-trivial work with several open decisions.
 argument-hint: "[safety|product|arch|api|debt|maintain|full|plan <task>]"
 ---
 
