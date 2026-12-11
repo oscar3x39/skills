@@ -78,21 +78,28 @@ class RetireTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("No hook log", out)
 
+    def test_no_reminder_while_the_log_is_too_young(self):
+        self.assertEqual(self.run_cli("remind"), (0, ""))
+        self.write_log([{"hook": "skill-load", "skill": "a", "at": ago(10)}])
+        self.assertEqual(self.run_cli("remind"), (0, ""))
+
     def test_remind_until_reviewed(self):
+        self.write_log([{"hook": "skill-load", "skill": "a", "at": ago(61)}])
         code, out = self.run_cli("remind")
         self.assertEqual(code, 0)
-        self.assertIn("never done", out)
+        self.assertIn("never been done", out)
+        self.assertIn("not a task", out)
+        self.assertIn("Do not run it unless asked", out)
         self.run_cli("reviewed")
         code, out = self.run_cli("remind")
         self.assertEqual(out.strip(), "")
 
     def test_remind_when_review_is_old(self):
-        os.makedirs(os.path.join(self.dir, ".agent"))
+        self.write_log([{"hook": "skill-load", "skill": "a", "at": ago(90)}])
         with open(os.path.join(self.dir, ".agent", "retire-review.json"), "w") as f:
             json.dump({"reviewed_at": ago(31)}, f)
         code, out = self.run_cli("remind")
-        self.assertIn("31 days old", out)
-
+        self.assertIn("31 days ago", out)
 
 class EvalCostTest(unittest.TestCase):
     def test_means_and_delta_per_case(self):

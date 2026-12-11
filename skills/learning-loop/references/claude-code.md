@@ -96,10 +96,15 @@ How it behaves:
   agent loads a skill. A skill the person starts by typing `/<name>` does not
   go through the Skill tool, so it is not logged; count those by hand or
   leave such skills out of the zero-hit judgment.
-- The tool input field `skill` is not in the hooks reference; it matches what
-  the Skill tool sends in eval traces. If a later version renames it, the
-  hook logs nothing: check that skill loads appear after wiring it.
-- Session-start output is added to the agent's context, so the reminder
-  reaches the agent, which tells the person.
+- The tool input field `skill` is not in the hooks reference. Checked in a
+  real session (Claude Code 2.1.345, `claude -p` with this wiring): a skill the
+  agent loads is logged; a typed `/<name>` is not. If a later version renames
+  the field, the hook logs nothing: check that skill loads appear after
+  wiring it.
+- Session-start output is added to the agent's context. The reminder stays
+  silent until the log covers the report window (60 days), and is worded as
+  a note for the person: an earlier imperative wording ("run `retire.py
+  report`") made the agent drop the request and run the review (7 turns
+  instead of 3 in the same check).
 - `report` refuses to judge until the log covers the full window (60 days by
   default).

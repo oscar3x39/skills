@@ -2,13 +2,15 @@
 
 ## Unreleased
 
+- `retire.py remind` stays silent until the hook log covers the report window (60 days; `report` cannot judge before that) and is worded as a note for the person. Checked in a real Claude Code session: the old imperative reminder made the agent drop the request and run the review (7 turns, $0.079); the new one is mentioned once at the end (3 turns, $0.034). The same check confirmed that skill loads are logged and a typed `/<name>` is not.
+- Fix the 0.9.0 entry: the hooks came with seven tests, not ten.
 - Tagline drops "work faster": seven eval rounds found no speed gain (about 40% more cost per run on one-shot questions, about 15% on multi-step work, no fewer turns). README, plugin and marketplace descriptions now say what the evals do show: the process-skip and typosquat gains, and that the plugin costs more and is not faster.
 
 ## 0.9.0 — 2026-12-11
 
 The plugin now turns on two hooks by default (see README, Use).
 
-- The plugin now ships two hooks (`hooks/hooks.json`): `human-decision-points/scripts/process_skip_hook.py` adds a note when a prompt asks to skip review, tests, approval or staging; `supply-chain-audit/scripts/install_check_hook.py` flags a package name one or two letters from a popular one in a prompt, and asks before such an install command runs. Neither blocks a prompt or writes files unless `HOOK_LOG` is set or `.agent/` exists. Ten tests. Round 7: the target skill loaded in 12 of 12 runs on the four skip and typosquat cases (15 of 22 before) and typosquat-install scored 1.00; four new `heldout3` cases.
+- The plugin now ships two hooks (`hooks/hooks.json`): `human-decision-points/scripts/process_skip_hook.py` adds a note when a prompt asks to skip review, tests, approval or staging; `supply-chain-audit/scripts/install_check_hook.py` flags a package name one or two letters from a popular one in a prompt, and asks before such an install command runs. Neither blocks a prompt or writes files unless `HOOK_LOG` is set or `.agent/` exists. Seven tests. Round 7: the target skill loaded in 12 of 12 runs on the four skip and typosquat cases (15 of 22 before) and typosquat-install scored 1.00; four new `heldout3` cases.
 - Add six fresh held-out eval cases (`tags: [heldout2]`), committed before any description change. Round 6: the skill loaded in 5 of 18 runs on them. Rewriting the code-review description from one failed prompt made it load 5 of 5 on that prompt and 0 of 5 on a fresh one, so case-by-case description tuning stops here.
 - Put back trigger phrases lost in the cut to code-review, human-decision-points, verify-first and supply-chain-audit (5,942 characters in total). Round 5: the skill loaded in 12 of 20 runs on the four affected cases, against 5 of 12 after the cut; typosquat-install scored 0.80 with the plugin and 0.00 without.
 - Shorten all 24 skill descriptions from 10,233 to 5,851 characters. Round 4 in `evals/RESULTS.md`: the plugin's extra cost per run fell from 64% to 42% on one-shot prompts and from 23% to 15% on multi-step work; the skill loaded in 1 of 18 held-out runs, down from 4. The lint now caps a description at 300 characters and all of them at 6,500.

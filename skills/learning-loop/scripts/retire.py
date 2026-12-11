@@ -5,7 +5,7 @@ Four commands:
 
   python3 scripts/retire.py skill                  # post-tool hook: log a skill load (event JSON on stdin)
   python3 scripts/retire.py report [--days 60] [--skills-dir DIR]
-  python3 scripts/retire.py remind [--every 30]    # session-start hook: remind when a review is due
+  python3 scripts/retire.py remind [--every 30] [--days 60]  # session-start hook: remind when a review is due
   python3 scripts/retire.py reviewed               # mark today's review as done
 
 `skill` appends {"hook": "skill-load", "skill": name} to HOOK_LOG when the
@@ -16,8 +16,9 @@ the names seen in HOOK_LOG; skills are the folders under --skills-dir plus any
 skill seen loading. It lists what had zero hits, and refuses to judge when the
 log is younger than --days: a new log has no history yet.
 
-`remind` prints one line when the last review is older than --every days, or
-was never done. `reviewed` records today in RETIRE_STATE.
+`remind` prints one line, worded as a note for the person, when the hook log
+covers --days days (so `report` can judge) and the last review is older than
+--every days or was never done. Before that it prints nothing. `reviewed` records today in RETIRE_STATE.
 
 Paths: HOOK_LOG (default .agent/hook-log.jsonl), RETIRE_STATE (default
 .agent/retire-review.json). Python 3.9+ stdlib only. Never blocks.
@@ -142,10 +143,16 @@ def cmd_remind(args):
             last = parse_time(json.load(f).get("reviewed_at", ""))
     except (OSError, ValueError, AttributeError):
         pass
-    if last is None:
-        print("Retirement review never done: run `retire.py report`, decide each zero-hit item, then `retire.py reviewed`.")
-    elif (now() - last).days >= every:
-        print(f"Retirement review is {(now() - last).days} days old: run `retire.py report`, then `retire.py reviewed`.")
+    days = int(option(args, "--days", "60"))
+    entries = read_log(env_path("HOOK_LOG", "hook-log.jsonl"))
+    if not entries or (now() - min(e["_at"] for e in entries)).days < days:
+        return 0  # report cannot judge yet, so a reminder would only distract
+    if last is not None and (now() - last).days < every:
+        return 0
+    when = "has never been done" if last is None else f"was {(now() - last).days} days ago"
+    # Worded as a note for the person: an imperative here made agents drop the task to run the review.
+    print(f"Note for the person, not a task: the retirement review {when}. Finish the current request first; "
+          "at the end of your reply, mention once that `retire.py report` is due. Do not run it unless asked.")
     return 0
 
 
