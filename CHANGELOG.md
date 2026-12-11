@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Tagline drops "work faster": seven eval rounds found no speed gain (about 40% more cost per run on one-shot questions, about 15% on multi-step work, no fewer turns). README, plugin and marketplace descriptions now say what the evals do show: the process-skip and typosquat gains, and that the plugin costs more and is not faster.
+
 ## 0.9.0 — 2026-12-11
 
 The plugin now turns on two hooks by default (see README, Use).

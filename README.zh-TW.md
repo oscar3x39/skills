@@ -2,23 +2,25 @@
 
 [English](README.md) | 繁體中文
 
-少出錯、效率好，而且能持續進化的 [Agent Skills](https://agentskills.io)。讓 AI agent 先驗證再下結論、有風險先問人、每個改動都留好 rollback，一次做對，不用重工。被糾正的錯誤會記下來，重犯就變成自動檢查，用不到的規則會退場。內容包含工作流程、agent 環境設定框架與職涯實踐，從後端維運者的角度撰寫；任何支援 skills 的 agent 都能載入，人也能直接當成操作手冊來讀。
+少出錯，而且能持續進化的 [Agent Skills](https://agentskills.io)。讓 AI agent 先驗證再下結論、有風險先問人、每個改動都留好 rollback。被糾正的錯誤會記下來，重犯就變成自動檢查，用不到的規則會退場。內容包含工作流程、agent 環境設定框架與職涯實踐，從後端維運者的角度撰寫；任何支援 skills 的 agent 都能載入，人也能直接當成操作手冊來讀。
 
-每個 skill 都是一個從作者自己日常使用的 agent 設定中整理出來的想法；這個 repo 只放規則、沒有附使用成效的證據，請在你自己的工作上判斷它有沒有用。新的想法證明有用就加進來；舊的不再值得占位置，就修改或移除。它們如何串在一起寫在 [FRAMEWORK.md](FRAMEWORK.md)，撰寫規範寫在 [STYLE.md](STYLE.md)，裝與不裝 plugin 的評測結果在 [evals/RESULTS.md](evals/RESULTS.md)。
+目前評測看到的：效益最明顯的是兩件事，一是 PM、客戶或業務叫 agent 跳過 review 或測試時，它不會照做；二是安裝前抓出拼錯名字的套件。這兩件現在也做成了 plugin 的 hook。其他工作上，裝不裝 plugin 分數一樣，但每次都多花：一問一答約 40%，多步驟工作約 15%。它不會讓 agent 變快。
+
+每個 skill 都是一個從作者自己日常使用的 agent 設定中整理出來的想法；評測只涵蓋其中一部分，請在你自己的工作上判斷它有沒有用。新的想法證明有用就加進來；舊的不再值得占位置，就修改或移除。它們如何串在一起寫在 [FRAMEWORK.md](FRAMEWORK.md)，撰寫規範寫在 [STYLE.md](STYLE.md)，裝與不裝 plugin 的評測結果在 [evals/RESULTS.md](evals/RESULTS.md)。
 
 > skill 本文為英文。英文版 [README.md](README.md) 為準，本頁為對照翻譯。
 
 ## 適合誰
 
-- 每天用 AI agent 開發，想少出錯、少返工，而且希望設定越用越好的工程師。
+- 每天用 AI agent 開發，想少出錯，而且希望設定越用越好的工程師。
 - 正在為團隊建立 AI 開發環境，希望一開始就有紀律的人。
 - 負責 release、事故、交接與 review 的資深工程師與 lead：[高風險](#高風險出錯代價高的時候)那組 skill 就是為這些工作寫的。
 - 往 staff 邁進的工程師：這裡的取捨（用數字支撐判斷、跨 service 一致、規則會退場）正是那個層級的習慣。
 
 ## 不適合誰
 
-- 一問一答的小問題：這類問題裝了 plugin 會多花回合與費用，答案卻一樣（見 [evals/RESULTS.md](evals/RESULTS.md)）。效益是為多步驟的工作設計的，一步做錯就要重來的那種；目前的評測在那類工作上看到的是回報更完整，還沒看到回合數變少。
-- 想讓 agent 不經檢查就寫更多 code：這裡的快來自少返工，不是跳過驗證。
+- 想省時間或 token：評測裡裝了 plugin，一問一答每次多花約 40%，多步驟工作約 15%，回合數也沒有變少（見 [evals/RESULTS.md](evals/RESULTS.md)）。
+- 想讓 agent 不經檢查就寫更多 code：這裡的重點是少出錯，不是速度。
 - 用完即丟的原型：沒有要保護的東西，高風險那組會顯得太慢，挑有用的拿就好。
 
 剛入行？先從 [verify-first](skills/verify-first/SKILL.md) 和 [learning-loop](skills/learning-loop/SKILL.md) 開始；其他幾個 skill 預設你經歷過事故或交接。

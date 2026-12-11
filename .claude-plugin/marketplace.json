@@ -4,13 +4,13 @@
     "name": "oscar3x39"
   },
   "metadata": {
-    "description": "Agent Skills that make fewer mistakes, work faster and keep evolving: verify before claiming, ask before risking, keep a rollback."
+    "description": "Agent Skills that make fewer mistakes and keep evolving: verify before claiming, ask before risking, keep a rollback."
   },
   "plugins": [
     {
       "name": "skills",
       "source": "./",
-      "description": "Agent Skills that make fewer mistakes, work faster and keep evolving: verify before claiming, ask before risking, keep a rollback."
+      "description": "Agent Skills that make fewer mistakes and keep evolving: verify before claiming, ask before risking, keep a rollback."
     }
   ]
 }

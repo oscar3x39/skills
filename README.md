@@ -2,17 +2,23 @@
 
 English | [繁體中文](README.zh-TW.md)
 
-[Agent Skills](https://agentskills.io) that make fewer mistakes, work faster,
-and keep evolving. They make an AI agent verify before it claims, ask before
-it takes a risk, and leave a rollback for every change, so work is done once
-instead of redone. Corrections are logged, repeats become automatic checks,
-and rules that stop helping are retired. Workflows, a framework for setting up
+[Agent Skills](https://agentskills.io) that make fewer mistakes and keep
+evolving. They make an AI agent verify before it claims, ask before it takes a
+risk, and leave a rollback for every change. Corrections are logged, repeats
+become automatic checks, and rules that stop helping are retired. Workflows, a framework for setting up
 the agent, and career practices, written from a backend maintainer's view and
 plain enough for any skills-compatible agent to load, or for a person to read
 as a playbook.
 
-Each skill is one idea taken from the author's own daily agent setup; the repo
-holds the rules, not the evidence, so judge them on your own work. New ones are
+What the evals show so far: the clearest gains are an agent that does not
+skip review or tests because a PM, customer or salesperson said so, and one
+that catches a misspelled package before installing it; both are now also
+plugin hooks. On other tasks the plugin scored the same and cost more per
+run: about 40% on one-shot questions, about 15% on multi-step work. It does
+not make the agent faster.
+
+Each skill is one idea taken from the author's own daily agent setup; the
+evals cover only some of them, so judge them on your own work. New ones are
 added as they prove themselves; old ones are revised or removed when they stop paying for
 their place. How they fit together is in [FRAMEWORK.md](FRAMEWORK.md); how
 they are written is in [STYLE.md](STYLE.md); how they score with and without
@@ -20,8 +26,8 @@ the plugin is in [evals/RESULTS.md](evals/RESULTS.md).
 
 ## Who it is for
 
-- Engineers who build with an AI agent every day and want fewer mistakes, less
-  rework, and a setup that gets better the longer they use it.
+- Engineers who build with an AI agent every day and want fewer mistakes and
+  a setup that gets better the longer they use it.
 - Anyone setting up an AI development environment for a team who wants it
   disciplined from day one.
 - Senior engineers and leads who own releases, incidents, handovers and
@@ -33,12 +39,11 @@ the plugin is in [evals/RESULTS.md](evals/RESULTS.md).
 
 ## Who it is not for
 
-- Quick one-shot questions: on those the plugin adds turns and cost without
-  changing the answer (see [evals/RESULTS.md](evals/RESULTS.md)). The gain is
-  meant for multi-step work, where a wrong step costs a redo; the evals so far
-  show better reports there, not fewer turns.
-- Getting an agent to write more code with no checks: the speed here comes
-  from less rework, not from skipping verification.
+- Saving time or tokens: in the evals the plugin cost about 40% more per run
+  on one-shot questions and about 15% more on multi-step work, with no fewer
+  turns (see [evals/RESULTS.md](evals/RESULTS.md)).
+- Getting an agent to write more code with no checks: the point here is fewer
+  mistakes, not speed.
 - Throwaway prototypes: with nothing to protect, the high-stakes skills feel
   slow. Take only what helps.
 
