@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review a spec, your own diff or someone else's PR as the maintainer, including cross-repo sets. Use when asked to review a PR, diff or pasted code; before pushing your own PR; when API fields change; or deciding merge and deploy order across repos.
+description: Review a spec, your own diff or someone else's PR as the maintainer, including cross-repo sets. Use when asked to review a PR, a diff or code pasted into the chat; before pushing or opening your own PR; when API fields change; or deciding merge and deploy order across repos.
 argument-hint: "[contract | self | pr] <target>"
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: supply-chain-audit
-description: Check a package before installing it and audit what is installed. Use when about to run a global install (npm -g, pipx, pip, go install, cargo install, brew tap), adding a dependency, installing an MCP server or plugin, a curl-to-shell installer, or "is this package safe".
+description: Vet a package before installing it; audit what is installed. Use when about to run a global install (npm -g, pipx, pip, go install, cargo install, brew tap), adding a dependency, installing an MCP server or plugin, a curl-to-shell installer, or "is this package safe" or "what do I have installed".
 ---
 
 # Supply chain audit
