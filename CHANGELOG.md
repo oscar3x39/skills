@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.9.0 — 2026-12-11
+
+The plugin now turns on two hooks by default (see README, Use).
 
 - The plugin now ships two hooks (`hooks/hooks.json`): `human-decision-points/scripts/process_skip_hook.py` adds a note when a prompt asks to skip review, tests, approval or staging; `supply-chain-audit/scripts/install_check_hook.py` flags a package name one or two letters from a popular one in a prompt, and asks before such an install command runs. Neither blocks a prompt or writes files unless `HOOK_LOG` is set or `.agent/` exists. Ten tests. Round 7: the target skill loaded in 12 of 12 runs on the four skip and typosquat cases (15 of 22 before) and typosquat-install scored 1.00; four new `heldout3` cases.
 - Add six fresh held-out eval cases (`tags: [heldout2]`), committed before any description change. Round 6: the skill loaded in 5 of 18 runs on them. Rewriting the code-review description from one failed prompt made it load 5 of 5 on that prompt and 0 of 5 on a fresh one, so case-by-case description tuning stops here.
