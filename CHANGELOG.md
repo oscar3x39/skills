@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add six fresh held-out eval cases (`tags: [heldout2]`), committed before any description change. Round 6: the skill loaded in 5 of 18 runs on them. Rewriting the code-review description from one failed prompt made it load 5 of 5 on that prompt and 0 of 5 on a fresh one, so case-by-case description tuning stops here.
 - Put back trigger phrases lost in the cut to code-review, human-decision-points, verify-first and supply-chain-audit (5,942 characters in total). Round 5: the skill loaded in 12 of 20 runs on the four affected cases, against 5 of 12 after the cut; typosquat-install scored 0.80 with the plugin and 0.00 without.
 - Shorten all 24 skill descriptions from 10,233 to 5,851 characters. Round 4 in `evals/RESULTS.md`: the plugin's extra cost per run fell from 64% to 42% on one-shot prompts and from 23% to 15% on multi-step work; the skill loaded in 1 of 18 held-out runs, down from 4. The lint now caps a description at 300 characters and all of them at 6,500.
 - Add three multi-step eval cases (`tags: [multistep]`) that build a small repository with a trap: a shared helper, a field read by a text template, a function called through `getattr`. Round 3 results in `evals/RESULTS.md`: the model avoided every trap with and without the plugin; the plugin improved the final report on one case and cost about 23% more for the same number of turns.

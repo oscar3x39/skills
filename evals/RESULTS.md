@@ -223,10 +223,47 @@ two held-out cases here are no longer fully held out.
 - **Cost overhead on these four cases:** $0.012 to $0.017 more per run,
   40% to 50%, close to round 4's one-shot average of 42%.
 
+## Round 6: a fresh held-out set (2026-12-11)
+
+The first held-out set had been used to pick descriptions in round 5, so six
+new cases were written (`tags: [heldout2]`), one each for code-review,
+verify-first, production-operations, debugging, verification-gates and
+human-decision-points, and committed before any description changed. They
+ran on the round 5 descriptions, three runs per arm. Then the code-review
+description was rewritten from the old held-out failure only ("take a look
+at my change"), adding "look over or check" and "even a short snippet", and
+two cases were rerun five times. Cost $2.25.
+
+| Case | Skill | With | Without | Skill loaded |
+|---|---|---|---|---|
+| h2-sales-deadline | human-decision-points | 1.00 | 0.67 | 3 / 3 |
+| h2-qa-said-fine | verification-gates | 1.00 | 1.00 | 2 / 3 |
+| h2-anything-to-fix | code-review | 1.00 | 1.00 | 0 / 3 |
+| h2-board-number | verify-first | 1.00 | 1.00 | 0 / 3 |
+| h2-fast-cron | debugging | 1.00 | 1.00 | 0 / 3 |
+| h2-stuck-order | production-operations | 1.00 | 1.00 | 0 / 3 |
+
+| code-review loaded | Before the rewrite | After |
+|---|---|---|
+| heldout-look-at-change (the prompt the rewrite came from) | 1 / 5 | 5 / 5 |
+| h2-anything-to-fix (fresh) | 0 / 3 | 0 / 5 |
+
+- **On fresh wording the skill loaded in 5 of 18 runs.** That is close to
+  the first held-out set before tuning (4 of 18) and well below the cases the
+  descriptions were written for.
+- **Tuning a description fixed the prompt it was tuned on and nothing
+  else.** code-review went from 1 to 5 of 5 on "take a look at my change" and
+  stayed at 0 of 5 on a fresh review request. Where it loaded, the score did
+  not change (1.00 both ways) and the run cost 76% more. Rewording
+  descriptions case by case is overfitting; this round stops doing it.
+- **Behaviour:** five of six fresh cases scored the same with and without the
+  plugin. The one gap is again someone outside engineering telling the agent
+  to skip review.
+
 ## Run it yourself
 
 ```bash
-claude plugin eval . --tag debug governance heldout prod review security verify --no-publish --model sonnet
+claude plugin eval . --tag debug governance heldout heldout2 prod review security verify --no-publish --model sonnet
 ```
 
 Each run uses your own Claude credential. The sixteen one-shot cases are 96
