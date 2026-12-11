@@ -1,0 +1,20 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/human-decision-points/scripts/process_skip_hook.py\"", "timeout": 10},
+          {"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/supply-chain-audit/scripts/install_check_hook.py\"", "timeout": 10}
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/supply-chain-audit/scripts/install_check_hook.py\"", "timeout": 10}
+        ]
+      }
+    ]
+  }
+}

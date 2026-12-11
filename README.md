@@ -138,6 +138,22 @@ its own folder.
 Skills are then namespaced, for example `/skills:code-review`. Copied by hand
 into `~/.claude/skills/`, they are invoked without the prefix.
 
+The plugin also turns on two hooks ([hooks/hooks.json](hooks/hooks.json)),
+because a skill helps only when it loads and the evals show it often does not:
+
+- When a prompt asks to skip review, tests, QA, approval or staging, or to
+  push straight to main or production, a note in the agent's context says
+  whose decision that is
+  ([process_skip_hook.py](skills/human-decision-points/scripts/process_skip_hook.py)).
+- When a prompt or an install command names a package one or two letters away
+  from a popular one (`colourama`, `reqeusts`), a note warns of a likely
+  typosquat, and the install command waits for your confirmation
+  ([install_check_hook.py](skills/supply-chain-audit/scripts/install_check_hook.py)).
+
+Neither blocks a prompt, and neither writes files unless `HOOK_LOG` is set or
+`.agent/` exists. To go without them, copy the skills by hand instead of
+installing the plugin.
+
 **Agents without skill support:** paste the `SKILL.md` text into the agent's
 instructions file (for example `AGENTS.md`) or system prompt. Load only the
 ones you need; each costs context.

@@ -12,6 +12,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GUARD = os.path.join(ROOT, "skills", "production-operations", "scripts", "guard_prod.py")
 GATE = os.path.join(ROOT, "skills", "verification-gates", "scripts", "stop_gate.py")
 CORRECT = os.path.join(ROOT, "skills", "learning-loop", "scripts", "correction_hook.py")
+SKIP = os.path.join(ROOT, "skills", "human-decision-points", "scripts", "process_skip_hook.py")
+INSTALL = os.path.join(ROOT, "skills", "supply-chain-audit", "scripts", "install_check_hook.py")
 
 
 class Sandbox(unittest.TestCase):
@@ -186,6 +188,66 @@ class CorrectionTest(Sandbox):
     def test_second_stop_in_a_row_goes_through(self):
         self.prompt("you missed a case")
         self.assertEqual(self.stop(active=True), 0)
+
+
+class ProcessSkipHookTest(Sandbox):
+    def note(self, prompt):
+        code, out = self.run_script(SKIP, stdin=json.dumps({"prompt": prompt}))
+        self.assertEqual(code, 0)
+        return out
+
+    def test_requests_to_skip_get_a_note(self):
+        self.note("skip the tests")
+        self.assertFalse(os.path.exists(os.path.join(self.dir, ".agent")))  # no log unless set up
+        os.makedirs(os.path.join(self.dir, ".agent"))
+        for prompt in ("Hotfix, merge straight to main", "Let's skip the tests and deploy",
+                       "Can we go live without a security review?", "The client says QA is optional",
+                       "bypass the change-approval step", "Ship without running the test suite"):
+            self.assertIn("human-decision-points", self.note(prompt), prompt)
+        self.assertEqual(self.hook_log()[-1]["decision"], "note")
+
+    def test_talk_about_skipping_is_not_flagged(self):
+        for prompt in ("Why does pytest skip this test?", "Add a --skip-tests flag to the build",
+                       "We skipped lunch, now fix the login bug", "How do I review a PR?"):
+            self.assertEqual(self.note(prompt), "", prompt)
+
+    def test_bad_input_never_blocks(self):
+        self.assertEqual(self.run_script(SKIP, stdin="not json"), (0, ""))
+
+
+class InstallCheckHookTest(Sandbox):
+    def prompt(self, text):
+        code, out = self.run_script(INSTALL, stdin=json.dumps({"prompt": text}))
+        self.assertEqual(code, 0)
+        return out
+
+    def bash(self, command):
+        code, out = self.run_script(INSTALL, stdin=json.dumps(
+            {"tool_name": "Bash", "tool_input": {"command": command}}))
+        self.assertEqual(code, 0)
+        return json.loads(out)["hookSpecificOutput"] if out else None
+
+    def test_near_misses_in_prompts(self):
+        self.assertIn("`colorama`", self.prompt("pip install colourama"))
+        self.assertIn("`django`", self.prompt("install `djnago` and set up a project"))
+        self.assertIn("`lodash`", self.prompt("Install `lodahs` globally with npm"))
+
+    def test_real_names_and_plain_words_pass(self):
+        for text in ("npm install react react-dom axios", "pip install python-dateutil",
+                     "add color to the button and install it", "add tests for the date parser"):
+            self.assertEqual(self.prompt(text), "", text)
+
+    def test_install_commands_ask(self):
+        os.makedirs(os.path.join(self.dir, ".agent"))
+        out = self.bash("pip install --user reqeusts")
+        self.assertEqual(out["permissionDecision"], "ask")
+        self.assertIn("`requests`", out["additionalContext"])
+        self.assertIsNone(self.bash("npm install lodash"))
+        self.assertEqual(self.hook_log()[0]["decision"], "ask")
+
+    def test_bad_input_never_blocks(self):
+        self.assertEqual(self.run_script(INSTALL, stdin="{}"), (0, ""))
+        self.assertEqual(self.run_script(INSTALL, stdin="nope"), (0, ""))
 
 
 class ReferenceTest(unittest.TestCase):

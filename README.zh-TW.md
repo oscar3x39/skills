@@ -95,6 +95,13 @@
 
 安裝後會加上命名空間，例如 `/skills:code-review`。若手動複製到 `~/.claude/skills/`，則不需要前綴。
 
+plugin 也會啟用兩個 hook（[hooks/hooks.json](hooks/hooks.json)）。skill 要被載入才有用，評測顯示它常常沒被載入：
+
+- 訊息要求跳過 review、測試、QA、核准或 staging，或要直接推上 main／正式環境時，在 agent 的 context 補一段提醒，說明這是誰的決定（[process_skip_hook.py](skills/human-decision-points/scripts/process_skip_hook.py)）。
+- 訊息或安裝指令裡的套件名，跟知名套件只差一兩個字母（`colourama`、`reqeusts`）時，提醒可能是 typosquat，安裝指令會先等你確認（[install_check_hook.py](skills/supply-chain-audit/scripts/install_check_hook.py)）。
+
+兩個都不會擋你的訊息；除非設了 `HOOK_LOG` 或專案已有 `.agent/`，否則不寫任何檔案。不想要的話，改用手動複製 skill，不安裝 plugin。
+
 **不支援 skills 的 agent：** 把 `SKILL.md` 的內容貼進 agent 的指示檔（例如 `AGENTS.md`）或 system prompt。只載入需要的，每一份都會占用 context。
 
 **人：** 每個 skill 都能當成附檢查清單的操作手冊來讀。從 [FRAMEWORK.md](FRAMEWORK.md) 開始。
